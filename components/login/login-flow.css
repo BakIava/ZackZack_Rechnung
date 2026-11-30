@@ -2,7 +2,7 @@
    Tokens sind auf .lg-root gekapselt, damit der Screen unabhängig vom globalen
    Theme stabil rendert. Logische Properties → RTL automatisch. */
 
-/* Auth-Wrapper: umschließt Willkommen / Sperrbildschirm / Login / Registrierung.
+/* Auth-Wrapper: umschließt Willkommen / Login / Registrierung.
    Die Marken-/Flächentokens werden hier zusätzlich bereitgestellt, damit die
    Vollflächen-Screens (außerhalb von .lg-root) dieselben Werte nutzen. */
 .auth {
