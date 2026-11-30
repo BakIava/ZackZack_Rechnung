@@ -2,7 +2,7 @@
 
 .hshare {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -39,8 +39,6 @@
   justify-content: center;
   color: #fff;
 }
-
-.hshare-btn.wa .hshare-ic { background: #25d366; }
 
 .hshare-btn.mail .hshare-ic { background: var(--info); }
 

@@ -15,7 +15,7 @@
 }
 
 /* Breakpoint muss mit .hdocs-grid in documents-main.css übereinstimmen. */
-@media (max-width: 1360px) {
+@media (max-width: 1500px) {
   .ddpanel[data-open="0"] {
     display: none;
   }

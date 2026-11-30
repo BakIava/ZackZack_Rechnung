@@ -162,50 +162,6 @@
   color: #b23a1e;
 }
 
-.hbanner.ok {
-  background: var(--ok-bg);
-  border: 1px solid color-mix(in srgb, var(--ok) 22%, var(--surface));
-}
-
-.hbanner.ok .hbanner-ic { background: var(--ok); }
-
-.hbanner.ok .hbanner-t { color: #14603f; }
-
-.hbanner.ok .hbanner-s { color: #2e7d55; }
-
-.hbanner.warn {
-  background: var(--warn-bg);
-  border: 1px solid color-mix(in srgb, var(--warn) 26%, var(--surface));
-}
-
-.hbanner.warn .hbanner-ic { background: var(--warn); }
-
-.hbanner.warn .hbanner-t { color: #8a5a12; }
-
-.hbanner.warn .hbanner-s { color: #a5701c; }
-
-.hbanner.info {
-  background: var(--info-bg);
-  border: 1px solid color-mix(in srgb, var(--info) 24%, var(--surface));
-}
-
-.hbanner.info .hbanner-ic { background: var(--info); }
-
-.hbanner.info .hbanner-t { color: #234b76; }
-
-.hbanner.info .hbanner-s { color: #2e5c92; }
-
-.hbanner.draft {
-  background: var(--draft-bg);
-  border: 1px solid color-mix(in srgb, var(--draft) 24%, var(--surface));
-}
-
-.hbanner.draft .hbanner-ic { background: var(--draft); }
-
-.hbanner.draft .hbanner-t { color: #4a555f; }
-
-.hbanner.draft .hbanner-s { color: #6b7682; }
-
 .hbtn-primary.ok {
   background: var(--ok);
   color: #fff;
@@ -230,8 +186,9 @@
 }
 
 /* Schmal: Liste volle Breite, Detail als Overlay (doc-detail-panel.css,
-   gleicher Breakpoint). */
-@media (max-width: 1360px) {
+   gleicher Breakpoint). 1500 px: Bei ausgeklappter Sidebar bleiben der Liste
+   darüber ≈ 540 px — darunter laufen Name/Datum in den Betrag. */
+@media (max-width: 1500px) {
   .hdocs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
