@@ -19,7 +19,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
 
   return (
-    <AppShell dir={dir} locale={locale}>
+    <AppShell dir={dir}>
       <Sidebar />
       {children}
     </AppShell>

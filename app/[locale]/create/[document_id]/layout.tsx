@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { getFlowDocMeta } from "@/lib/repositories/documents";
-import { ActivityTracker } from "@/components/shared/activity-tracker";
 import "@/components/layout/app-shell.css";
 
 // Draft-Validierung + Redirect sind pro Request – nie statisch vorrendern.
@@ -27,10 +26,5 @@ export default async function CreateLayout({ children, params }: CreateLayoutPro
   const meta = await getFlowDocMeta(document_id);
   if (!meta) redirect(`/${locale}/documents`);
 
-  return (
-    <>
-      <ActivityTracker locale={locale} />
-      {children}
-    </>
-  );
+  return children;
 }

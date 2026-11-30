@@ -2,12 +2,10 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { ActivityTracker } from "@/components/shared/activity-tracker";
 import "./app-shell.css";
 
 interface AppShellProps {
   dir: "ltr" | "rtl";
-  locale: string;
   children: ReactNode;
 }
 
@@ -21,13 +19,12 @@ function resolvePageClass(pathname: string): string {
  * Client-seitige Shell: setzt die seitenspezifische CSS-Scope-Klasse
  * anhand der aktuellen Route, ohne die Sidebar neu zu laden.
  */
-export function AppShell({ dir, locale, children }: AppShellProps) {
+export function AppShell({ dir, children }: AppShellProps) {
   const pathname = usePathname();
   const pageClass = resolvePageClass(pathname);
 
   return (
     <div className={pageClass}>
-      <ActivityTracker locale={locale} />
       <div className="dapp" dir={dir}>
         {children}
       </div>

@@ -157,49 +157,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Status-Banner */
-
-.hbanner {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 12px 14px;
-  border-radius: var(--r-sm);
-}
-
-.hbanner-ic {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: #fff;
-}
-
-.hbanner-t {
-  font-size: 13.5px;
-  font-weight: 650;
-}
-
-.hbanner-s {
-  font-size: 12px;
-  margin-top: 1px;
-  opacity: 0.85;
-}
-
-.hbanner.over {
-  background: #fbeeec;
-  border: 1px solid #e7bcb3;
-}
-
-.hbanner.over .hbanner-ic { background: #c0392b; }
-
-.hbanner.over .hbanner-t { color: #a5331f; }
-
-.hbanner.over .hbanner-s { color: #b23a1e; }
-
 /* Primäre Aktion */
 
 .hbtn-primary {

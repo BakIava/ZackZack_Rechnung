@@ -48,10 +48,10 @@ function renderCard(item: DraftItem): string {
   );
 }
 
-function renderPositions(items: DocumentItem[]): string {
+function renderPositions(items: DocumentItem[], defaultExpanded = true): string {
   return renderToStaticMarkup(
     <NextIntlClientProvider locale="de" messages={de}>
-      <PositionsList items={items} totalAmount={10_000} />
+      <PositionsList items={items} totalAmount={10_000} defaultExpanded={defaultExpanded} />
     </NextIntlClientProvider>,
   );
 }
@@ -127,6 +127,24 @@ describe("Positionsliste in der Dokumentdetailansicht", () => {
     taxAmount: draftItem.taxAmount,
     grossAmount: draftItem.grossAmount,
   };
+
+  it("ist standardmäßig eingeklappt und zeigt nur Summe und Aufklapp-Knopf", () => {
+    const html = renderPositions([item, { ...item, position: 2 }], false);
+
+    expect(html).not.toContain("hpos-row");
+    expect(html).not.toContain("Innenanstrich");
+    expect(html).toContain("Positionen anzeigen (2)");
+    expect(html).toContain("aria-expanded=\"false\"");
+    expect(html).toContain("Zwischensumme");
+  });
+
+  it("zeigt aufgeklappt alle Zeilen und den Einklapp-Knopf", () => {
+    const html = renderPositions([item, { ...item, position: 2 }]);
+
+    expect(html.match(/class="hpos-row"/g)).toHaveLength(2);
+    expect(html).toContain("Positionen ausblenden");
+    expect(html).toContain("aria-expanded=\"true\"");
+  });
 
   it("lässt Zeilen ohne Beschreibung kompakt", () => {
     expect(renderPositions([item])).not.toContain("hpos-additional-description");

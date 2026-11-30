@@ -4,33 +4,20 @@ import { useEffect, useState, useTransition } from "react";
 import { Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
 import NextLink from "next/link";
-import { useRouter } from "@/i18n/navigation";
 import { BrandPanel, type LoginScreen } from "./brand-panel";
 import { EmailScreen } from "./email-screen";
 import { CodeScreen } from "./code-screen";
 import { SuccessScreen } from "./success-screen";
 import { WelcomeScreen } from "./welcome-screen";
-import { LockScreen } from "./lock-screen";
 import { RegisterScreen } from "./register-screen";
-import { sendLoginCode, verifyLoginCode, signOut } from "@/lib/auth/actions";
-import { unlockSession } from "@/lib/auth/session-lock-actions";
+import { sendLoginCode, verifyLoginCode } from "@/lib/auth/actions";
 import "./login-flow.css";
 
-type AuthPhase = "welcome" | "locked" | "login" | "register";
-
-interface LockUser {
-  owner: string;
-  company: string;
-  initials: string;
-}
+type AuthPhase = "welcome" | "login" | "register";
 
 interface LoginFlowProps {
   dir: "ltr" | "rtl";
   locale: string;
-  initialPhase: "welcome" | "locked";
-  lockUser: LockUser | null;
-  /** Ziel nach dem Entsperren: „/dashboard" oder „/setup" (locale-relativ). */
-  unlockPath: string;
 }
 
 const EMPTY_CODE = ["", "", "", "", "", ""];
@@ -41,16 +28,14 @@ const LEAVE_MS = 640;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Auth-Ablauf: Willkommen (Anmeldung/Registrierung) bzw. Entsperren bei gültiger
- * Session, dahinter der passwortlose Login (E-Mail → 6-stelliger Code) sowie das
- * Registrierungs-Vorabformular. DE/TR/AR, RTL.
+ * Auth-Ablauf: Willkommen (Anmeldung/Registrierung), dahinter der passwortlose
+ * Login (E-Mail → 6-stelliger Code) sowie das Registrierungs-Vorabformular.
+ * DE/TR/AR, RTL.
  */
-export function LoginFlow({ dir, locale, initialPhase, lockUser, unlockPath }: LoginFlowProps) {
+export function LoginFlow({ dir, locale }: LoginFlowProps) {
   const t = useTranslations("Login");
-  const router = useRouter();
-  const [phase, setPhase] = useState<AuthPhase>(initialPhase);
+  const [phase, setPhase] = useState<AuthPhase>("welcome");
   const [leaving, setLeaving] = useState(false);
-  const [, startTransition] = useTransition();
 
   const [screen, setScreen] = useState<LoginScreen>("email");
   const [email, setEmail] = useState("");
@@ -83,19 +68,6 @@ export function LoginFlow({ dir, locale, initialPhase, lockUser, unlockPath }: L
     setLeaving(false);
     setScreen("email");
     setPhase("welcome");
-  };
-  const unlock = () => {
-    setLeaving(true);
-    startTransition(async () => {
-      await unlockSession();
-      setTimeout(() => router.push(unlockPath), 380);
-    });
-  };
-  const switchAccount = () => {
-    startTransition(async () => {
-      await signOut();
-      goWelcome();
-    });
   };
 
   // ── Login-Aktionen ───────────────────────────────────────────────────────
@@ -236,17 +208,6 @@ export function LoginFlow({ dir, locale, initialPhase, lockUser, unlockPath }: L
           leaving={leaving}
           onSignIn={startLogin}
           onRegister={() => setPhase("register")}
-        />
-      )}
-
-      {phase === "locked" && lockUser && (
-        <LockScreen
-          owner={lockUser.owner}
-          company={lockUser.company}
-          initials={lockUser.initials}
-          leaving={leaving}
-          onUnlock={unlock}
-          onSwitch={switchAccount}
         />
       )}
     </div>

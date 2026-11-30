@@ -1,15 +1,11 @@
 "use client";
 
 import {
-  AlertTriangle,
   Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
-  Download,
   FileText,
   Loader2,
-  Mail,
   Pencil,
   ReceiptText,
   User,
@@ -90,77 +86,6 @@ export function DocDetail({
   const dueDate = addDays(doc.issueDate, paymentDays);
   const serviceTiming = doc.type === "invoice" ? serviceTimingDisplay(doc) : null;
 
-  type BannerCls = "ok" | "warn" | "over" | "info" | "draft";
-  interface Banner {
-    cls: BannerCls;
-    Icon: typeof Check;
-    title: string;
-    sub: string;
-  }
-
-  let banner: Banner;
-  if (doc.type === "quote" && displayStatus === "umgewandelt") {
-    banner = {
-      cls: "ok",
-      Icon: ReceiptText,
-      title: t("bConvertedT"),
-      sub: t("bConvertedS"),
-    };
-  } else if (doc.type === "quote" && displayStatus === "in_anpassung") {
-    banner = {
-      cls: "warn",
-      Icon: Pencil,
-      title: statusT("adjusting"),
-      sub: t("bAdjustingS"),
-    };
-  } else if (doc.type === "quote" && displayStatus === "ersetzt") {
-    banner = {
-      cls: "info",
-      Icon: Copy,
-      title: statusT("replaced"),
-      sub: t("bReplacedS"),
-    };
-  } else if (doc.type === "quote" && displayStatus === "abgelaufen") {
-    banner = {
-      cls: "over",
-      Icon: AlertTriangle,
-      title: t("bExpiredT"),
-      sub: doc.validUntil ? formatDateDE(doc.validUntil) : "—",
-    };
-  } else if (doc.type === "quote" && displayStatus === "gueltig") {
-    banner = {
-      cls: "ok",
-      Icon: Check,
-      title: t("bValidT"),
-      sub: doc.validUntil ? formatDateDE(doc.validUntil) : "—",
-    };
-  } else if (doc.paidAt) {
-    banner = { cls: "ok", Icon: Check, title: t("bPaidT"), sub: formatDateDE(doc.paidAt) };
-  } else if (doc.isOverdue) {
-    banner = {
-      cls: "over",
-      Icon: AlertTriangle,
-      title: t("bOverT"),
-      sub: formatDateDE(dueDate),
-    };
-  } else if (doc.status === "sent") {
-    banner = {
-      cls: "info",
-      Icon: Mail,
-      title: t("bSentT"),
-      sub: formatDateDE(doc.issueDate),
-    };
-  } else if (doc.status === "finalized") {
-    banner = {
-      cls: "warn",
-      Icon: ReceiptText,
-      title: t("bOpenT"),
-      sub: formatDateDE(dueDate),
-    };
-  } else {
-    banner = { cls: "draft", Icon: Pencil, title: t("bDraftT"), sub: t("bDraftS") };
-  }
-
   const statusLabel = statusT(getDocumentStatusMessageKey(displayStatus));
 
   const canMarkPaid =
@@ -205,16 +130,6 @@ export function DocDetail({
       </div>
 
       <div className="hdetail-body">
-        <div className={`hbanner ${banner.cls}`}>
-          <span className="hbanner-ic">
-            <banner.Icon size={18} strokeWidth={2.5} />
-          </span>
-          <div>
-            <div className="hbanner-t">{banner.title}</div>
-            <div className="hbanner-s">{banner.sub}</div>
-          </div>
-        </div>
-
         <div className="hmeta">
           <div className="hmeta-cell">
             <div className="hmeta-k">{t("mDate")}</div>
@@ -302,38 +217,24 @@ export function DocDetail({
 
         <DocShareRow target={shareTarget} />
 
-        <div className="hsecondary">
-          {doc.type === "invoice"
-            && (displayStatus === "bezahlt" || displayStatus === "versendet" || doc.isOverdue) && (
-            <button className="hbtn-ghost">
-              <Copy size={17} strokeWidth={STROKE} />
-              {t("aDuplicate")}
-            </button>
-          )}
-          {doc.status === "draft" && (
-            <button className="hbtn-ghost">
-              <Pencil size={17} strokeWidth={STROKE} />
-              {t("aEdit")}
-            </button>
-          )}
-          {/* Gleiche Bedingung wie „bezahlt markieren": festgeschrieben, unbezahlt. */}
-          {canMarkPaid && (
-            <CorrectInvoiceButton
-              documentId={doc.id}
-              documentNumber={doc.documentNumber}
-              className="hbtn-ghost"
-            />
-          )}
-          <a
-            className="hbtn-ghost"
-            href={`/api/documents/${doc.id}/pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Download size={17} strokeWidth={STROKE} />
-            {t("aOpenPdf")}
-          </a>
-        </div>
+        {(doc.status === "draft" || canMarkPaid) && (
+          <div className="hsecondary">
+            {doc.status === "draft" && (
+              <button className="hbtn-ghost">
+                <Pencil size={17} strokeWidth={STROKE} />
+                {t("aEdit")}
+              </button>
+            )}
+            {/* Gleiche Bedingung wie „bezahlt markieren": festgeschrieben, unbezahlt. */}
+            {canMarkPaid && (
+              <CorrectInvoiceButton
+                documentId={doc.id}
+                documentNumber={doc.documentNumber}
+                className="hbtn-ghost"
+              />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

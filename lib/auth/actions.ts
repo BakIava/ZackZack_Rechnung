@@ -7,7 +7,6 @@ import { createDevLoginTokenHash } from "@/lib/repositories/dev-auth";
 import { getCurrentUser } from "@/lib/supabase/auth";
 import { isDevTestLogin } from "./dev-login";
 import { resolveAuthLocale } from "./locale";
-import { clearSessionLock } from "./session-lock-actions";
 
 export type AuthErrorKey = "rateLimitExceeded" | "codeExpiredOrInvalid" | "generic";
 export type AuthResult = { error?: string; errorKey?: AuthErrorKey };
@@ -73,10 +72,11 @@ async function verifyDevTestLogin(
   return supabase.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
 }
 
-export async function signOut(): Promise<void> {
+/** Meldet ab und führt zum Login der aktuellen Bediensprache. */
+export async function signOut(locale: string): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  await clearSessionLock();
+  redirect(`/${resolveAuthLocale(locale)}/login`);
 }
 
 export type AccessRequestErrorKey = "missingFields" | "badEmail";

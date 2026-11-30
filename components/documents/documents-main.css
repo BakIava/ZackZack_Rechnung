@@ -136,132 +136,6 @@
   gap: 8px;
 }
 
-/* ── Dokumentzeile ────────────────────────────────────────────────────────── */
-
-.hrow {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--r);
-  padding: 13px 16px;
-  cursor: pointer;
-  transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
-  text-align: start;
-  font-family: inherit;
-}
-
-.hrow:hover {
-  border-color: #c3ccd4;
-}
-
-.hrow[data-sel="1"] {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.hrow-ic {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--r-sm);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hrow-ic--rechnung {
-  background: var(--primary);
-  color: #fff;
-}
-
-.hrow-ic--angebot {
-  background: var(--info-bg);
-  color: var(--info);
-}
-
-.hrow-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.hrow-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hrow-num {
-  font-size: 15.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.hrow-name {
-  font-size: 15.5px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin-top: 2px;
-  margin-right: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hrow-meta {
-  font-size: 15.5px;
-  color: var(--muted);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hrow-right {
-  text-align: end;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.hrow-price {
-  font-size: 15.5px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.hrow-chev {
-  color: var(--muted);
-  flex-shrink: 0;
-  opacity: 0;
-  transition: opacity 0.14s;
-  display: flex;
-}
-
-.hrow:hover .hrow-chev,
-.hrow[data-sel="1"] .hrow-chev {
-  opacity: 0.8;
-}
-
-/* Überfällig-Flag */
-
-.hflag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #b23a1e;
-}
-
 /* Leere Liste */
 
 .hempty-list {
@@ -288,50 +162,6 @@
   color: #b23a1e;
 }
 
-.hbanner.ok {
-  background: var(--ok-bg);
-  border: 1px solid color-mix(in srgb, var(--ok) 22%, var(--surface));
-}
-
-.hbanner.ok .hbanner-ic { background: var(--ok); }
-
-.hbanner.ok .hbanner-t { color: #14603f; }
-
-.hbanner.ok .hbanner-s { color: #2e7d55; }
-
-.hbanner.warn {
-  background: var(--warn-bg);
-  border: 1px solid color-mix(in srgb, var(--warn) 26%, var(--surface));
-}
-
-.hbanner.warn .hbanner-ic { background: var(--warn); }
-
-.hbanner.warn .hbanner-t { color: #8a5a12; }
-
-.hbanner.warn .hbanner-s { color: #a5701c; }
-
-.hbanner.info {
-  background: var(--info-bg);
-  border: 1px solid color-mix(in srgb, var(--info) 24%, var(--surface));
-}
-
-.hbanner.info .hbanner-ic { background: var(--info); }
-
-.hbanner.info .hbanner-t { color: #234b76; }
-
-.hbanner.info .hbanner-s { color: #2e5c92; }
-
-.hbanner.draft {
-  background: var(--draft-bg);
-  border: 1px solid color-mix(in srgb, var(--draft) 24%, var(--surface));
-}
-
-.hbanner.draft .hbanner-ic { background: var(--draft); }
-
-.hbanner.draft .hbanner-t { color: #4a555f; }
-
-.hbanner.draft .hbanner-s { color: #6b7682; }
-
 .hbtn-primary.ok {
   background: var(--ok);
   color: #fff;
@@ -350,9 +180,18 @@
 
 .hdocs-grid {
   display: grid;
-  grid-template-columns: 1fr 620px;
+  grid-template-columns: minmax(0, 1fr) 620px;
   gap: 24px;
   align-items: start;
+}
+
+/* Schmal: Liste volle Breite, Detail als Overlay (doc-detail-panel.css,
+   gleicher Breakpoint). 1500 px: Bei ausgeklappter Sidebar bleiben der Liste
+   darüber ≈ 540 px — darunter laufen Name/Datum in den Betrag. */
+@media (max-width: 1500px) {
+  .hdocs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ── Stat-Icon-Varianten ──────────────────────────────────────────────────── */
