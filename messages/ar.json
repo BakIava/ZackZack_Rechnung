@@ -51,6 +51,7 @@
     "navDocuments": "المستندات",
 
     "sidebarCollapse": "طي القائمة",
+    "sidebarSignOut": "تسجيل الخروج",
 
     "sidebarExpand": "توسيع القائمة",
     "noDocs": "لا توجد مستندات بعد",
@@ -162,9 +163,6 @@
     "welcomeSlogan": "فواتير وعروض – بالسرعة التي يعِد بها الاسم.",
     "welcomeSignIn": "تسجيل الدخول",
     "welcomeRegister": "إنشاء حساب",
-    "lockUnlock": "فتح القفل",
-    "lockHint": "انقر أو اضغط مفتاحاً لفتح القفل",
-    "lockSwitch": "تسجيل الخروج · حساب آخر",
     "registerTitle": "طلب وصول",
     "registerSub": "اترك بياناتك – سنمنحك الوصول ونتواصل معك.",
     "registerNote": "التسجيل قيد التحضير.",

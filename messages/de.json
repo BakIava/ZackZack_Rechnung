@@ -51,6 +51,7 @@
     "navDocuments": "Dokumente",
 
     "sidebarCollapse": "Menü einklappen",
+    "sidebarSignOut": "Abmelden",
 
     "sidebarExpand": "Menü ausklappen",
     "noDocs": "Noch keine Dokumente",
@@ -162,9 +163,6 @@
     "welcomeSlogan": "Rechnungen & Angebote – so schnell, wie der Name verspricht.",
     "welcomeSignIn": "Anmelden",
     "welcomeRegister": "Registrieren",
-    "lockUnlock": "Entsperren",
-    "lockHint": "Zum Entsperren klicken oder eine Taste drücken",
-    "lockSwitch": "Abmelden · anderes Konto",
     "registerTitle": "Zugriff anfragen",
     "registerSub": "Hinterlasse deine Daten – wir schalten dich frei und melden uns.",
     "registerNote": "Die Registrierung ist noch in Vorbereitung.",
