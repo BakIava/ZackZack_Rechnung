@@ -2,11 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { User } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
-import {
-  INACTIVITY_TIMEOUT_MS,
-  LAST_ACTIVITY_COOKIE,
-  SESSION_LOCK_COOKIE,
-} from "@/lib/auth/session-lock";
 
 const mocks = vi.hoisted(() => ({
   intlMiddleware: vi.fn(),
@@ -50,37 +45,26 @@ describe("Middleware-Routing", () => {
     );
   });
 
-  it("sperrt nach 15 Minuten und bewahrt den aktuellen Create-Schritt als Rueckkehrziel", async () => {
+  it("leitet eingeloggte Nutzer vom Login direkt ins Dashboard", async () => {
     sessionUser = { id: "user-1" } as User;
-    const response = await middleware(request("/de/create/doc-1/2?fix=customer", {
-      [LAST_ACTIVITY_COOKIE]: String(Date.now() - INACTIVITY_TIMEOUT_MS),
-    }));
+    hasCompletedSetup = true;
 
-    const target = new URL(response.headers.get("location") as string);
-    expect(target.pathname).toBe("/de/login");
-    expect(target.searchParams.get("unlock")).toBe("1");
-    expect(target.searchParams.get("next")).toBe("/de/create/doc-1/2?fix=customer");
-    expect(response.cookies.get(SESSION_LOCK_COOKIE)?.value).toBe("1");
+    const response = await middleware(request("/tr/login"));
+
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe("https://zackzack.example/tr/dashboard");
   });
 
-  it("laesst nur den Lock-Screen bei gesetzter Sperre durch", async () => {
+  it("lässt eingeloggte Nutzer trotz alter Sperr-Cookies direkt in die App", async () => {
     sessionUser = { id: "user-1" } as User;
 
-    const response = await middleware(request("/tr/login?unlock=1&next=/tr/dashboard", {
-      [SESSION_LOCK_COOKIE]: "1",
+    // Reste der entfernten 15-Minuten-Sperre in bestehenden Browsern.
+    const response = await middleware(request("/de/create/doc-1/2", {
+      "zz-last-activity": String(Date.now() - 24 * 60 * 60 * 1_000),
+      "zz-session-locked": "1",
     }));
 
     expect(response.status).toBe(200);
-  });
-
-  it("bewahrt das Rueckkehrziel auch beim timer-gesteuerten Lock-Redirect", async () => {
-    sessionUser = { id: "user-1" } as User;
-    const response = await middleware(request("/de/login?unlock=1&next=/de/create/doc-1/2", {
-      [LAST_ACTIVITY_COOKIE]: String(Date.now() - INACTIVITY_TIMEOUT_MS),
-    }));
-
-    const target = new URL(response.headers.get("location") as string);
-    expect(target.searchParams.get("next")).toBe("/de/create/doc-1/2");
   });
 
   it.each(["/api/catalog", "/api/export.json", "/api/script.js"])(

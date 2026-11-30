@@ -6,6 +6,7 @@ import { useState } from "react";
 import { sidebarCollapsedCookie } from "@/lib/layout/sidebar-preference";
 import { SidebarLangLink } from "./sidebar-lang-link";
 import { SidebarNav } from "./sidebar-nav";
+import { SidebarSignOut } from "./sidebar-sign-out";
 import "./sidebar-panel.css";
 
 interface SidebarPanelProps {
@@ -77,6 +78,7 @@ export function SidebarPanel({
           <span className="dside-av">{initials}</span>
           <div className="dside-uname">{ownerName}</div>
         </div>
+        <SidebarSignOut collapsed={collapsed} />
       </div>
     </aside>
   );
