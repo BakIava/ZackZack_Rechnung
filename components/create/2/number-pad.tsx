@@ -101,12 +101,7 @@ export function NumberPad({
   const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
   return (
-    <div
-      className="d2pad-bd"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <div className="d2pad-bd">
       <div className="d2pad" role="dialog" aria-modal="true" aria-label={`${label} · ${name}`}>
         <div className="d2pad-head">
           <span className="d2pad-title">{label} · {name}</span>

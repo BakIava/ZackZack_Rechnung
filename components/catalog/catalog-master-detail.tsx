@@ -361,7 +361,7 @@ function DeleteConfirm({ name, t, onClose, onConfirm }: DeleteConfirmProps) {
   const STROKE = 1.75;
   return (
     <div className="cat-del-wrap">
-      <div className="cat-del-bd" onClick={onClose} />
+      <div className="cat-del-bd" aria-hidden="true" />
       <div className="cat-del-box">
         <div className="cat-del-ic">
           <Trash2 size={24} strokeWidth={STROKE} aria-hidden />

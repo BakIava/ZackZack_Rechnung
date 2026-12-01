@@ -241,9 +241,6 @@ export function PositionEditor({
   return (
     <div
       className="position-editor-overlay"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}

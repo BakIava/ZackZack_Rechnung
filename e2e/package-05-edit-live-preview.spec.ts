@@ -146,7 +146,11 @@ test("Paket 5: bestehende Positionen ändern die Vorschau vor dem Commit", async
   await expectAttribute(preview, "data-preview-tax-group-amounts", "570,0");
   await expectAttribute(preview, "data-preview-tax-amount", "570");
   await expectAttribute(preview, "data-preview-total-amount", "16070");
+  // Ein Klick daneben schließt das Sheet nicht; erst „Schließen" verwirft.
   await page.locator(".position-editor-overlay").click({ position: { x: 5, y: 5 } });
+  await expect(editor).toBeVisible();
+  await expectAttribute(preview, "data-preview-tax-rates", "19,0");
+  await editor.getByRole("button", { name: "Schließen" }).click();
   await expectAttribute(preview, "data-preview-tax-rates", "0,0");
   await expectAttribute(preview, "data-preview-tax-group-rates", "0");
   await expectAttribute(preview, "data-preview-total-amount", "15500");

@@ -8,7 +8,7 @@ export type ModalSize = "sm" | "md" | "lg";
 interface ModalProps {
   /** Steuert Sichtbarkeit. Bei `false` wird nichts gerendert. */
   open: boolean;
-  /** Wird bei Escape oder Klick auf den Backdrop aufgerufen. */
+  /** Wird bei Escape aufgerufen. */
   onClose: () => void;
   /** Leserichtung der Bedienoberfläche. */
   dir: "ltr" | "rtl";
@@ -18,10 +18,8 @@ interface ModalProps {
   labelledBy?: string;
   /** Breiten-Preset der Karte. */
   size?: ModalSize;
-  /** Blockiert Escape + Backdrop-Klick (z. B. während eine Aktion läuft). */
+  /** Blockiert Escape (z. B. während eine Aktion läuft). */
   busy?: boolean;
-  /** Klick auf den Backdrop schließt das Modal (Default: true). */
-  closeOnBackdrop?: boolean;
   /** Element, das beim Öffnen fokussiert wird (sonst: erstes fokussierbares). */
   initialFocus?: RefObject<HTMLElement | null>;
   /** Zusätzliche Klasse auf der Karte. */
@@ -40,12 +38,14 @@ function focusableIn(card: HTMLElement): HTMLElement[] {
 
 /**
  * Wiederverwendbare Modal-Hülle: Backdrop, zentrierte Karte, Ein-/Ausblend-
- * Animation, Escape-/Backdrop-Schließen, Fokus-Falle + Fokus-Rückgabe an das
- * auslösende Element. `role="dialog"` + `aria-modal`. RTL über `dir`.
+ * Animation, Escape-Schließen, Fokus-Falle + Fokus-Rückgabe an das auslösende
+ * Element. `role="dialog"` + `aria-modal`. RTL über `dir`. Ein Klick daneben
+ * schließt nie, damit Eingaben nicht versehentlich verloren gehen.
  *
  * Bewusst ohne Portal in den DOM eingehängt, damit die auf den zz-*-Scopes
  * definierten Design-Tokens (--bg, --line …) per Vererbung greifen. Inhalt
- * (Kopf/Body/Footer) liefert die aufrufende Komponente.
+ * (Kopf/Body/Footer) liefert die aufrufende Komponente. Ein Modal darf im
+ * Inhalt eines anderen liegen; Tastatur (Escape/Tab) bedient dann das innere.
  */
 export function Modal({
   open,
@@ -55,7 +55,6 @@ export function Modal({
   labelledBy,
   size = "md",
   busy = false,
-  closeOnBackdrop = true,
   initialFocus,
   className,
   children,
@@ -70,13 +69,15 @@ export function Modal({
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
+      const card = cardRef.current;
+      // Ein darin geöffnetes Modal (z. B. die Einheiten-Auswahl) bedient die Tastatur selbst.
+      if (card?.querySelector(".zz-modal-wrap")) return;
       if (e.key === "Escape") {
         e.stopPropagation();
         requestClose();
         return;
       }
       if (e.key !== "Tab") return;
-      const card = cardRef.current;
       if (!card) return;
       const items = focusableIn(card);
       if (items.length === 0) {
@@ -121,12 +122,7 @@ export function Modal({
 
   return (
     <div className="zz-modal-wrap" dir={dir}>
-      <div
-        className="zz-modal-bd"
-        aria-hidden="true"
-        data-static={closeOnBackdrop ? undefined : ""}
-        onClick={closeOnBackdrop ? requestClose : undefined}
-      />
+      <div className="zz-modal-bd" aria-hidden="true" />
       <div
         ref={cardRef}
         className={`zz-modal zz-modal--${size}${className ? ` ${className}` : ""}`}

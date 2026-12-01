@@ -17,7 +17,8 @@ const STROKE = 1.75;
 /**
  * Bestätigungs-Dialog vor der endgültigen Finalisierung. Weist explizit darauf
  * hin, dass das Dokument danach unveränderbar ist und eine endgültige Nummer
- * erhält. Escape/Backdrop brechen ab; der Bestätigen-Button hat initialen Fokus.
+ * erhält. Escape bricht ab, ein Klick daneben nicht; der Bestätigen-Button hat
+ * initialen Fokus.
  */
 export function FinalizeDialog({
   onConfirm,
@@ -38,19 +39,12 @@ export function FinalizeDialog({
   }, [onCancel, pending]);
 
   return (
-    <div
-      className="fin-overlay"
-      role="presentation"
-      onClick={() => {
-        if (!pending) onCancel();
-      }}
-    >
+    <div className="fin-overlay" role="presentation">
       <div
         className="fin-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="fin-title"
-        onClick={(e) => e.stopPropagation()}
       >
         <span className="fin-card-ic">
           <Lock size={22} strokeWidth={STROKE} aria-hidden />
