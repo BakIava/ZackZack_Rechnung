@@ -87,10 +87,12 @@ interface TextInputProps {
   mono?: boolean;
   dir?: "ltr" | "rtl";
   name?: string;
+  /** Bildschirmtastatur: nur Ziffern („numeric“) bzw. Telefon-Tastenfeld („tel“). */
+  inputMode?: "numeric" | "tel";
   onChange?: (val: string) => void;
 }
 
-export function TextInput({ value, placeholder, valid, error, mono, dir, name, onChange }: TextInputProps) {
+export function TextInput({ value, placeholder, valid, error, mono, dir, name, inputMode, onChange }: TextInputProps) {
   const isControlled = onChange !== undefined;
   const cls = "ob-inp-wrap" + (valid ? " is-valid" : error ? " is-error" : "");
   return (
@@ -103,6 +105,7 @@ export function TextInput({ value, placeholder, valid, error, mono, dir, name, o
         placeholder={placeholder}
         dir={dir}
         name={name}
+        inputMode={inputMode}
         aria-invalid={error || undefined}
         aria-describedby={error && name ? `${name}-error` : undefined}
       />
