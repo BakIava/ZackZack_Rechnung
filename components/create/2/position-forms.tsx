@@ -75,6 +75,8 @@ export function FreeForm({ onAdd, onPreviewChange }: FreeFormProps) {
             id="ff-unit"
             units={FLOW_UNITS}
             value={unit}
+            title={t("editUnitT")}
+            closeLabel={t("close")}
             searchPlaceholder={t("searchUnit")}
             noResultsLabel={t("noUnitResults")}
             onChange={setUnit}

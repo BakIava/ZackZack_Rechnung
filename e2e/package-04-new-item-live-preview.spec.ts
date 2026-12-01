@@ -95,7 +95,7 @@ test("Paket 4: neue Position lebt bis zum Speichern nur in der Vorschau", async 
   await dialog.locator("#ff-qty").fill("2.5");
   await expectPreview(preview, { count: 1, amounts: "2.5" });
   await dialog.locator("#ff-unit").click();
-  await dialog.getByRole("option", { name: "Std.", exact: true }).click();
+  await page.getByRole("dialog", { name: "Einheit wählen" }).getByRole("option", { name: "Std.", exact: true }).click();
   await expectPreview(preview, { count: 1, units: "Std." });
   await dialog.locator("#ff-price").fill("12.40");
   await expectPreview(preview, { count: 1, prices: "1240" });

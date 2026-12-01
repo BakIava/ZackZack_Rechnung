@@ -14,9 +14,10 @@ async function oeffneZeile(zeile: Locator) {
 
 async function waehleEinheit(trigger: Locator, einheit: string) {
   await trigger.click();
-  const menu = trigger.locator("..").locator(".unit-picker-popover");
-  await expect(menu).toBeInViewport({ ratio: 0.99 });
-  await menu.getByRole("option", { name: einheit, exact: true }).click();
+  const modal = trigger.locator("..").locator(".unit-picker-modal");
+  await expect(modal).toBeInViewport({ ratio: 0.99 });
+  await modal.getByRole("option", { name: einheit, exact: true }).click();
+  await expect(modal).toHaveCount(0);
   await expect(trigger).toHaveText(einheit);
 }
 
@@ -112,9 +113,20 @@ test("Nachweis nutzt die Einheiten der freien Position und behält erkannte Sond
   await page.goto("/de/nachweis-test");
   await page.getByRole("tab", { name: "Freie Position" }).click();
   await page.getByLabel("Einheit", { exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Einheit wählen" })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Einheit suchen …" })).toBeFocused();
   const optionen = page.getByRole("option");
   await expect(optionen.first()).toHaveText("m²");
   const standard = await optionen.allTextContents();
+  // Ein Klick daneben schließt kein Modal.
+  await page.mouse.click(4, 4);
+  await expect(page.getByRole("dialog", { name: "Einheit wählen" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(2);
+  // Escape schließt nur die Einheiten-Auswahl, nicht das Positions-Modal darunter.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Einheit wählen" })).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(1);
+  await expect(page.getByLabel("Einheit", { exact: true })).toBeFocused();
 
   await page.getByRole("tab", { name: "Nachweis", exact: true }).click();
   await upload(page, "abrechnung.pdf");

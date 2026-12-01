@@ -157,6 +157,8 @@ export function ServiceModal({ dir, item, units, onClose, onSave }: ServiceModal
                 id="service-unit"
                 units={unitOptions}
                 value={einheit}
+                title={t("unitSel")}
+                closeLabel={t("cancel")}
                 searchPlaceholder={t("searchUnit")}
                 noResultsLabel={t("noUnitResults")}
                 onChange={setEinheit}

@@ -52,6 +52,8 @@ function NachweisFreieFelder({ zeile, erkannteEinheit, onChange }: NachweisFreie
             value={zeile.unit ?? ""}
             placeholder={t("nachweisChooseUnit")}
             invalid={!zeile.unit?.trim()}
+            title={t("editUnitT")}
+            closeLabel={t("close")}
             searchPlaceholder={t("searchUnit")}
             noResultsLabel={t("noUnitResults")}
             onChange={(unit) => onChange({ unit })}
