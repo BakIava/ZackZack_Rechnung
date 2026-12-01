@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Modal } from "@/components/ui";
 import { DeductionToggle } from "@/components/shared/deduction-toggle";
+import { GrowingTextarea } from "@/components/shared/growing-textarea";
 import { TextImprove } from "@/components/shared/text-improve";
 import { UnitPicker } from "@/components/shared/unit-picker";
 import type { KatalogEintrag } from "@/types/service";
@@ -108,9 +109,10 @@ export function ServiceModal({ dir, item, units, onClose, onSave }: ServiceModal
               {t("nameDe")}
               <span className="smod-on-doc">{t("onDoc")}</span>
             </label>
-            <input
+            <GrowingTextarea
               className="f-input"
               dir="ltr"
+              lang="de"
               value={de}
               onChange={(e) => setDe(e.target.value)}
               placeholder="z. B. Malerarbeiten Wandfläche"
