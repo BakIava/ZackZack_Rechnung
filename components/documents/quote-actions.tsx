@@ -121,12 +121,7 @@ export function QuoteActions({ doc }: QuoteActionsProps) {
 
       {preview && (
         <div className="quote-convert-overlay" role="presentation">
-          <button
-            type="button"
-            className="quote-convert-backdrop"
-            aria-label={t("conversionCancel")}
-            onClick={() => !converting && setPreview(null)}
-          />
+          <div className="quote-convert-backdrop" aria-hidden="true" />
           <div className="quote-convert-dialog" role="dialog" aria-modal="true">
             <button
               type="button"

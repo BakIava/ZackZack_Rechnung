@@ -16,6 +16,7 @@ export const ERHAN_LABELS = {
   leistung: "Leistung-Material",
   preis: "Preis €",
   art: "Art",
+  pauschale: "Pausch",
   menge: "Menge-Arbeits\n-stunden",
   gesamt: "Gesamt -\nBetrag €",
   nettobetrag: "Nettobetrag",

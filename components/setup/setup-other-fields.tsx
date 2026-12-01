@@ -163,6 +163,7 @@ export function ReviewFields({ t, formData, statuses, onChange }: ReviewFieldsPr
         <div className="ob-plz">
           <Field label={t.plz} req badge={badge("postcode")}>
             <TextInput
+              inputMode="numeric"
               value={formData.postcode}
               onChange={(value) => onChange("postcode", value)}
               valid={statuses.postcode === "found"}
@@ -193,6 +194,7 @@ export function ReviewFields({ t, formData, statuses, onChange }: ReviewFieldsPr
         <div className="ob-grow">
           <Field label={t.telefon} badge={badge("phone")}>
             <TextInput
+              inputMode="tel"
               value={formData.phone}
               onChange={(value) => onChange("phone", value)}
               valid={statuses.phone === "found"}
@@ -203,6 +205,7 @@ export function ReviewFields({ t, formData, statuses, onChange }: ReviewFieldsPr
         <div className="ob-grow">
           <Field label={t.mobil} badge={badge("mobile")}>
             <TextInput
+              inputMode="tel"
               value={formData.mobile}
               onChange={(value) => onChange("mobile", value)}
               valid={statuses.mobile === "found"}

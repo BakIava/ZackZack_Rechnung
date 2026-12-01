@@ -76,7 +76,7 @@ export function PositionCard({
             onClick={() => onEditDesc(item)}
           >
             <span className="d2-name">
-              <span data-testid="position-name">{item.descriptionDe}</span>
+              <span className="d2-name-text" data-testid="position-name">{item.descriptionDe}</span>
               <Pencil size={14} strokeWidth={STROKE} aria-hidden />
             </span>
             {isFremd && (

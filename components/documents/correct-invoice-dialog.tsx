@@ -18,7 +18,7 @@ const STROKE = 1.75;
 /**
  * Bestätigung vor „Rechnung korrigieren". Weist darauf hin, dass die Nummer
  * bleibt und die alte Fassung ersetzt wird — wer sie schon verschickt hat,
- * bewahrt sie selbst auf. Escape/Backdrop brechen ab; der Fokus startet auf
+ * bewahrt sie selbst auf. Escape bricht ab, ein Klick daneben nicht; der Fokus startet auf
  * „Abbrechen", weil Bestätigen die alte Fassung ersetzt.
  */
 export function CorrectInvoiceDialog({
@@ -44,20 +44,13 @@ export function CorrectInvoiceDialog({
   }, [onCancel, pending]);
 
   return (
-    <div
-      className="cinv-overlay"
-      role="presentation"
-      onClick={() => {
-        if (!pending) onCancel();
-      }}
-    >
+    <div className="cinv-overlay" role="presentation">
       <div
         className="cinv-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cinv-title"
         aria-describedby="cinv-body"
-        onClick={(e) => e.stopPropagation()}
       >
         <span className="cinv-icon">
           <FilePenLine size={22} strokeWidth={STROKE} aria-hidden />

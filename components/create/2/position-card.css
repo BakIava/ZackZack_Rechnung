@@ -82,6 +82,11 @@
   line-height: 1.25;
 }
 
+/* Eigene Zeilenumbrüche der Bezeichnung zeigen. */
+.d2-name-text {
+  white-space: pre-line;
+}
+
 .d2-name svg {
   flex-shrink: 0;
   opacity: 0.55;

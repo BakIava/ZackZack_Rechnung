@@ -1,7 +1,8 @@
 /**
  * Stundentabellen und freie Arbeitsnachweise → Positionsvorschläge.
  * Das Modell liest nur ab (`NachweisExtraktion`); Summen, Prüfung und
- * Positionen entstehen in `lib/documents/nachweis-*`.
+ * Positionen entstehen in `lib/documents/nachweis-*`. Bei freien Notizen liest
+ * es notierte Einzelpreise als Vorschlag mit; der Nutzer bestätigt sie.
  */
 
 export type NachweisMediaType =
@@ -45,13 +46,15 @@ export interface NachweisExtraction {
 }
 
 export const NACHWEIS_FREIE_ARTEN = ["leistung", "material", "anfahrt"] as const;
-export const NACHWEIS_UNSICHERHEITEN = ["text", "menge", "einheit", "tage"] as const;
+export const NACHWEIS_UNSICHERHEITEN = ["text", "menge", "einheit", "tage", "preis"] as const;
 
 export interface NachweisFreieLeistung {
   art: (typeof NACHWEIS_FREIE_ARTEN)[number];
   descriptionDe: string;
   amount: number | null;
   unit: string | null;
+  /** Netto-Einzelpreis in Cents, wie auf dem Blatt notiert; null = keiner lesbar. Nur Vorschlag. */
+  unitPrice: number | null;
   tage: string[];
   unsicher: (typeof NACHWEIS_UNSICHERHEITEN)[number][];
 }
@@ -81,7 +84,6 @@ export type NachweisLeseErgebnis =
 
 export interface NachweisFreieZeile extends NachweisFreieLeistung {
   key: string;
-  unitPrice: number | null;
   /** Auch einen vorübergehend ungültigen Datumstext beim Wiederöffnen erhalten. */
   tageEingabe: string;
 }
@@ -216,7 +218,7 @@ export interface NachweisImportLine {
   descriptionDe: string;
   amount: number;
   unit: string;
-  /** Cents, vom Nutzer eingegeben. */
+  /** Cents, vom Nutzer eingegeben bzw. bestätigt. */
   unitPrice: number;
   additionalDescriptionDe: string | null;
 }

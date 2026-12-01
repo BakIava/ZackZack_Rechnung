@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Lock, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DeductionToggle } from "@/components/shared/deduction-toggle";
+import { GrowingTextarea } from "@/components/shared/growing-textarea";
 import { UnitPicker } from "@/components/shared/unit-picker";
 import { FLOW_UNITS } from "@/lib/documents/units";
 import {
@@ -62,7 +63,7 @@ export function FreeForm({ onAdd, onPreviewChange }: FreeFormProps) {
     <div className="f-grid">
       <div className="f-row">
         <label className="f-lbl" htmlFor="ff-label">{t("labelLbl")}</label>
-        <input id="ff-label" className="f-input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="z. B. Abdeckarbeiten" />
+        <GrowingTextarea id="ff-label" className="f-input" dir="ltr" lang="de" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="z. B. Abdeckarbeiten" />
       </div>
       <div className="f-row two">
         <div className="f-row">
@@ -75,6 +76,8 @@ export function FreeForm({ onAdd, onPreviewChange }: FreeFormProps) {
             id="ff-unit"
             units={FLOW_UNITS}
             value={unit}
+            title={t("editUnitT")}
+            closeLabel={t("close")}
             searchPlaceholder={t("searchUnit")}
             noResultsLabel={t("noUnitResults")}
             onChange={setUnit}
@@ -176,7 +179,7 @@ export function FremdForm({ onAdd, onPreviewChange }: FremdFormProps) {
     <div className="f-grid">
       <div className="f-row">
         <label className="f-lbl" htmlFor="fr-label">{t("labelLbl")}</label>
-        <input id="fr-label" className="f-input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="z. B. Gerüststellung" />
+        <GrowingTextarea id="fr-label" className="f-input" dir="ltr" lang="de" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="z. B. Gerüststellung" />
       </div>
       <div className="f-row two">
         <div className="f-row">

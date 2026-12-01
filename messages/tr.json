@@ -467,6 +467,7 @@
     "nachweisUncertain_menge": "Miktar",
     "nachweisUncertain_einheit": "Birim",
     "nachweisUncertain_tage": "Çalışma günleri",
+    "nachweisUncertain_preis": "Fiyat",
     "nachweisAddWork": "İş ekle",
     "nachweisTooMany": "Tek seferde en fazla {max} kalem eklenebilir. Fazla satırları kaldır.",
     "nachweisChooseUnit": "Seç",

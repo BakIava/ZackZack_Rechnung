@@ -4,7 +4,7 @@
 .quote-action-error { color: var(--danger); font-size: 13px; font-weight: 650; text-align: start; }
 
 .quote-convert-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
-.quote-convert-backdrop { position: absolute; inset: 0; border: 0; background: rgb(15 42 63 / 58%); }
+.quote-convert-backdrop { position: absolute; inset: 0; background: rgb(15 42 63 / 58%); }
 .quote-convert-dialog { position: relative; z-index: 1; inline-size: min(520px, 100%); padding: 28px; border-radius: 18px; background: white; box-shadow: 0 24px 70px rgb(15 42 63 / 25%); text-align: start; }
 .quote-convert-close { position: absolute; inset-block-start: 14px; inset-inline-end: 14px; display: grid; place-items: center; inline-size: 36px; block-size: 36px; border: 0; border-radius: 9px; background: var(--soft); }
 .quote-convert-icon { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border-radius: 13px; color: white; background: var(--primary); }

@@ -24,6 +24,16 @@
   animation: zz-pad-up 0.2s cubic-bezier(0.3, 0.8, 0.4, 1);
 }
 
+/* Bezeichnung und Positionsbeschreibung: breiter, damit lange Texte gut lesbar sind. */
+.zz-sheet--text {
+  width: 560px;
+}
+
+/* Einheit: etwas breiter, so breit wie die Einheiten-Auswahl im Formular. */
+.zz-sheet--unit {
+  width: 460px;
+}
+
 .zz-sheet-h {
   display: flex;
   align-items: flex-start;
@@ -87,6 +97,12 @@
   color: var(--ink);
   outline: none;
   margin-bottom: 14px;
+}
+
+/* Eigener Editor: lange Bezeichnungen sollen ganz sichtbar sein. */
+.zz-sheet .zz-desc-input {
+  min-block-size: 120px;
+  max-block-size: min(50dvh, 440px);
 }
 
 .zz-done {

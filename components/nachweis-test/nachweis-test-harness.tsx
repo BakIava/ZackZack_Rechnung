@@ -5,7 +5,7 @@ import { CatalogPicker } from "@/components/create/2/catalog-picker";
 import { PositionAddEnd } from "@/components/create/2/position-add-end";
 import { PositionPickerModal } from "@/components/create/2/position-picker-modal";
 import { isRtlLocale, type Locale } from "@/i18n/routing";
-import { freieAbrechnung, freieKalendernotiz, freieLeistung } from "@/lib/documents/nachweis-frei-fixtures";
+import { freieAbrechnung, freieKalendernotiz, freieLeistung, modellLeistung } from "@/lib/documents/nachweis-frei-fixtures";
 import { processNachweis } from "@/lib/documents/nachweis-service";
 import { parseNachweisVariantenJson } from "@/lib/integrations/anthropic/nachweis-varianten-contract";
 import type { NachweisImportAntwort, NachweisImportLine, NachweisReadResult, NachweisVerwendung } from "@/types/nachweis";
@@ -24,7 +24,7 @@ function fixtureFuerDatei(name: string) {
   if (name === "material.pdf") {
     return {
       ...freieAbrechnung(),
-      leistungen: [freieLeistung({ art: "material", descriptionDe: "Fliesenkleber", amount: 1, unit: "Sack" })],
+      leistungen: [modellLeistung(freieLeistung({ art: "material", descriptionDe: "Fliesenkleber", amount: 1, unit: "Sack" }))],
     };
   }
   if (name === "leer.pdf") return { ...freieKalendernotiz(), leistungen: [] };
@@ -32,7 +32,7 @@ function fixtureFuerDatei(name: string) {
     return {
       ...freieAbrechnung(),
       leistungen: Array.from({ length: 21 }, (_, index) =>
-        freieLeistung({ descriptionDe: `Montage Bereich ${index + 1}`, unit: "Stk.", amount: 1 })),
+        modellLeistung(freieLeistung({ descriptionDe: `Montage Bereich ${index + 1}`, unit: "Stk.", amount: 1 }))),
     };
   }
   return freieKalendernotiz();

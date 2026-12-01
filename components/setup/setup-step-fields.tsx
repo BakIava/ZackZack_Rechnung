@@ -38,6 +38,7 @@ export function Step2Fields({ t, formData, errors, onChange }: StepProps) {
         <div className="ob-grow">
           <Field label={t.telefon} badge={optBadge}>
             <TextInput
+              inputMode="tel"
               value={formData.phone}
               onChange={(v) => onChange("phone", v)}
               placeholder="069 1234567"
@@ -48,6 +49,7 @@ export function Step2Fields({ t, formData, errors, onChange }: StepProps) {
         <div className="ob-grow">
           <Field label={t.mobil} badge={optBadge}>
             <TextInput
+              inputMode="tel"
               value={formData.mobile}
               onChange={(v) => onChange("mobile", v)}
               placeholder="0151 23456789"
@@ -58,6 +60,7 @@ export function Step2Fields({ t, formData, errors, onChange }: StepProps) {
       </div>
       <Field label={t.fax} badge={optBadge}>
         <TextInput
+          inputMode="tel"
           value={formData.fax}
           onChange={(v) => onChange("fax", v)}
           placeholder={t.faxPh}
@@ -93,6 +96,7 @@ export function Step3Fields({ t, formData, errors, onChange }: StepProps) {
       >
         <TextInput
           name="steuernummer"
+          inputMode="numeric"
           value={formData.steuernummer}
           onChange={(v) => onChange("steuernummer", formatSteuernummer(v))}
           placeholder="047/815/08150"

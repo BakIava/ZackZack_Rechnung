@@ -84,6 +84,15 @@ describe("Nachweis-Cache", () => {
     expect(readScans("a", jetzt)[0].review).toMatchObject({ zeilen: [erste, ...rest] });
   });
 
+  it("liest freie Einträge aus der Zeit vor gelesenen Preisen und ergänzt den Preis als null", () => {
+    const scan = frei();
+    if (scan.review.variante !== "frei") throw new Error("Freie Fixture erwartet");
+    // undefined fällt beim Speichern (JSON) weg – wie in Einträgen vor dem Preisfeld.
+    const leistungenOhnePreis = scan.review.ergebnis.leistungen.map((leistung) => ({ ...leistung, unitPrice: undefined }));
+    speichern("a", 2, [{ ...scan, review: { ...scan.review, ergebnis: { ...scan.review.ergebnis, leistungen: leistungenOhnePreis } } }]);
+    expect(readScans("a", jetzt)).toEqual([scan]);
+  });
+
   it("verwirft nur unvollständige Altdaten aus dem entfernten Datumsfeld", () => {
     const scan = frei();
     if (scan.review.variante !== "frei") throw new Error("Freie Fixture erwartet");

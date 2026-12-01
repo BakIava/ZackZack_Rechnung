@@ -1,4 +1,6 @@
 import { MAX_NACHWEIS_TAGE, istNachweisDatum } from "@/lib/documents/nachweis-datum";
+import { istNachweisEinzelpreis } from "@/lib/documents/nachweis-import";
+import { eurosToCents } from "@/lib/money";
 import {
   NACHWEIS_FREIE_ARTEN,
   NACHWEIS_UNSICHERHEITEN,
@@ -19,6 +21,8 @@ const freieLeistung = {
   descriptionDe: { type: "string" },
   amount: { type: ["number", "null"] },
   unit: { type: ["string", "null"] },
+  /** Netto-Einzelpreis in Euro, wie notiert; wird beim Parsen zu Cents. */
+  einzelpreis: { type: ["number", "null"] },
   tage: { type: "array", items: { type: "string" } },
   unsicher: { type: "array", items: { enum: NACHWEIS_UNSICHERHEITEN } },
 };
@@ -69,16 +73,26 @@ export function istNachweisMenge(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100_000;
 }
 
+/** Euro vom Blatt → Cents; undefined = kein gültiger Preis. */
+function einzelpreisCents(value: unknown): number | null | undefined {
+  if (value === null) return null;
+  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
+  const cents = eurosToCents(value);
+  return istNachweisEinzelpreis(cents) ? cents : undefined;
+}
+
 export function parseFreieLeistung(value: unknown): NachweisFreieLeistung | null {
   if (!isRecord(value) || !hatFelder(value, Object.keys(freieLeistung))) return null;
   const { descriptionDe, amount, unit, tage, unsicher } = value;
   const art = NACHWEIS_FREIE_ARTEN.find((entry) => entry === value.art);
+  const unitPrice = einzelpreisCents(value.einzelpreis);
   if (
     !art ||
     typeof descriptionDe !== "string" || !descriptionDe.trim() || descriptionDe.length > 200 ||
     (amount !== null && !istNachweisMenge(amount)) ||
     (unit !== null && (typeof unit !== "string" || !unit.trim() || unit.length > 30)) ||
     (unit === "Pauschale" && amount !== 1 && amount !== null) ||
+    unitPrice === undefined ||
     !Array.isArray(tage) || tage.length > MAX_NACHWEIS_TAGE || !tage.every(istNachweisDatum) ||
     !Array.isArray(unsicher) || unsicher.length > NACHWEIS_UNSICHERHEITEN.length
   ) return null;
@@ -91,6 +105,7 @@ export function parseFreieLeistung(value: unknown): NachweisFreieLeistung | null
     descriptionDe: descriptionDe.trim(),
     amount,
     unit: unit?.trim() ?? null,
+    unitPrice,
     tage: [...new Set(tage)].sort(),
     unsicher: markierungen,
   };

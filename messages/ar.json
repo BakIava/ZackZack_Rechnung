@@ -467,6 +467,7 @@
     "nachweisUncertain_menge": "الكمية",
     "nachweisUncertain_einheit": "الوحدة",
     "nachweisUncertain_tage": "أيام العمل",
+    "nachweisUncertain_preis": "السعر",
     "nachweisAddWork": "إضافة عمل",
     "nachweisTooMany": "يمكن إضافة {max} بندًا على الأكثر. احذف البنود الزائدة.",
     "nachweisChooseUnit": "اختر",

@@ -20,11 +20,11 @@ export function freiesNachweisErgebnis(extraktion: NachweisFreieExtraktion): Nac
   };
 }
 
+/** Gelesene Einzelpreise sind nur Vorbelegung; übernommen wird erst nach Bestätigung. */
 export function freieStartZeilen(ergebnis: NachweisFreiesErgebnis): NachweisFreieZeile[] {
   return ergebnis.leistungen.map((leistung) => ({
     ...leistung,
     tageEingabe: leistung.tage.join(", "),
-    unitPrice: null,
   }));
 }
 

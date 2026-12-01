@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { SUPPORTED_TAX_RATES } from "@/lib/documents/tax";
 import { filterUnits, FLOW_UNITS, withCurrentUnit } from "@/lib/documents/units";
 import type { DraftItem, TaxRate } from "@/types/document";
+import { GrowingTextarea } from "@/components/shared/growing-textarea";
 import { AdditionalDescriptionSheet } from "./additional-description-sheet";
 import "./position-sheets.css";
 
@@ -23,11 +24,11 @@ interface DescSheetProps {
   onClose: () => void;
 }
 
-/** Bezeichnung ändern: kurzes Textfeld. */
+/** Bezeichnung ändern: wachsendes Textfeld; Enter = neue Zeile, Strg/Cmd+Enter = Fertig. */
 function DescSheet({ item, onPreview, onCommit, onClose }: DescSheetProps) {
   const t = useTranslations("Step2");
   const [value, setValue] = useState(item.descriptionDe);
-  const ref = useRef<HTMLInputElement>(null);
+  const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     ref.current?.focus();
     ref.current?.select();
@@ -47,9 +48,12 @@ function DescSheet({ item, onPreview, onCommit, onClose }: DescSheetProps) {
           <X size={18} strokeWidth={STROKE} aria-hidden />
         </button>
       </div>
-      <input
+      <GrowingTextarea
         ref={ref}
         className="zz-desc-input"
+        aria-label={t("editDescT")}
+        dir="ltr"
+        lang="de"
         value={value}
         placeholder={t("descPh")}
         onChange={(e) => {
@@ -57,8 +61,10 @@ function DescSheet({ item, onPreview, onCommit, onClose }: DescSheetProps) {
           onPreview(e.target.value);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter") commit();
-          else if (e.key === "Escape") onClose();
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            commit();
+          } else if (e.key === "Escape") onClose();
         }}
       />
       <button type="button" className="zz-done" disabled={!ok} onClick={commit}>
@@ -237,18 +243,19 @@ export function PositionEditor({
     : field === "additionalDescription"
       ? t("additionalDescriptionTitle")
       : field === "unit" ? t("editUnitT") : t("editVatT");
+  const isText = field === "desc" || field === "additionalDescription";
+  const sheetClass = isText
+    ? "zz-sheet zz-sheet--text"
+    : field === "unit" ? "zz-sheet zz-sheet--unit" : "zz-sheet";
 
   return (
     <div
       className="position-editor-overlay"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}
     >
-      <div className="zz-sheet" role="dialog" aria-modal="true" aria-label={label}>
+      <div className={sheetClass} role="dialog" aria-modal="true" aria-label={label}>
         {field === "desc" && (
           <DescSheet
             item={item}

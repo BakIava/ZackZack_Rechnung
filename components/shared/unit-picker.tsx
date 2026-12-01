@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { ChevronDown, Search, X } from "lucide-react";
+import { useLocale } from "next-intl";
+import { Modal } from "@/components/ui";
+import { isRtlLocale } from "@/i18n/routing";
 import { filterUnits } from "@/lib/documents/units";
 import "./unit-picker.css";
 
@@ -11,130 +14,88 @@ interface UnitPickerProps {
   value: string;
   placeholder?: string;
   invalid?: boolean;
+  /** Überschrift des Auswahl-Modals. */
+  title: string;
+  closeLabel: string;
   searchPlaceholder: string;
   noResultsLabel: string;
   onChange: (unit: string) => void;
 }
 
 const STROKE = 1.75;
-const POPOVER_GAP = 6;
-const VIEWPORT_MARGIN = 12;
-const MIN_POPOVER_HEIGHT = 140;
-const MIN_POPOVER_WIDTH = 180;
 
-/** Positioniert das Menü am Auslöser und klappt es bei wenig Platz nach oben. */
-function placePopover(trigger: HTMLElement, popover: HTMLElement) {
-  const rect = trigger.getBoundingClientRect();
-  const viewport = document.documentElement;
-  // Logische Insets eines fixed-Elements richten sich nach der Leserichtung des Viewports (<html dir>).
-  const triggerStart = getComputedStyle(viewport).direction === "rtl"
-    ? viewport.clientWidth - rect.right
-    : rect.left;
-  const width = Math.min(Math.max(rect.width, MIN_POPOVER_WIDTH), viewport.clientWidth - 2 * VIEWPORT_MARGIN);
-  const start = Math.min(Math.max(triggerStart, VIEWPORT_MARGIN), viewport.clientWidth - width - VIEWPORT_MARGIN);
-  const blockStart = rect.bottom + POPOVER_GAP;
-  const blockEnd = viewport.clientHeight - rect.top + POPOVER_GAP;
-  const spaceBelow = viewport.clientHeight - blockStart - VIEWPORT_MARGIN;
-  const spaceAbove = viewport.clientHeight - blockEnd - VIEWPORT_MARGIN;
-  const opensAbove = spaceBelow < MIN_POPOVER_HEIGHT && spaceAbove > spaceBelow;
-  const maxHeight = Math.max(0, opensAbove ? spaceAbove : spaceBelow);
-
-  popover.style.setProperty("--unit-picker-block-start", opensAbove ? "auto" : `${blockStart}px`);
-  popover.style.setProperty("--unit-picker-block-end", opensAbove ? `${blockEnd}px` : "auto");
-  popover.style.setProperty("--unit-picker-start", `${start}px`);
-  popover.style.setProperty("--unit-picker-width", `${width}px`);
-  popover.style.setProperty("--unit-picker-max-height", `${maxHeight}px`);
-}
-
-/** Geschlossene Einheiten-Auswahl mit Filter; es werden nur vorhandene Werte übernommen. */
+/**
+ * Einheiten-Auswahl: Der Auslöser öffnet ein Modal mit Suche und großem Raster
+ * (wie „Einheit wählen“ an der Positionskarte). Ein Tipp übernimmt die Einheit
+ * und schließt; es werden nur vorhandene Werte übernommen.
+ */
 export function UnitPicker({
   id,
   units,
   value,
   placeholder,
   invalid,
+  title,
+  closeLabel,
   searchPlaceholder,
   noResultsLabel,
   onChange,
 }: UnitPickerProps) {
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const popoverRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const generatedId = useId();
-  const listId = `${generatedId}-list`;
+  const titleId = useId();
   const filteredUnits = filterUnits(units, query);
 
-  useEffect(() => {
-    if (!open) return;
-
-    function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
-    }
-
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  // Vor dem ersten Zeichnen ausrichten; Scrollen (auch im Modal-Body) und
-  // Größenänderungen verschieben den Auslöser und werden nachgeführt.
-  useLayoutEffect(() => {
-    const trigger = triggerRef.current;
-    const popover = popoverRef.current;
-    if (!open || !trigger || !popover) return;
-    const update = () => placePopover(trigger, popover);
-    update();
-    window.addEventListener("scroll", update, true);
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update, true);
-      window.removeEventListener("resize", update);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) {
-      setQuery("");
-      return;
-    }
-    searchRef.current?.focus({ preventScroll: true });
-  }, [open]);
+  function close() {
+    setOpen(false);
+    setQuery("");
+  }
 
   function select(unit: string) {
     onChange(unit);
-    setOpen(false);
-    triggerRef.current?.focus({ preventScroll: true });
+    close();
   }
 
   return (
-    <div ref={rootRef} className="unit-picker" data-open={open ? "1" : "0"}>
+    <div className="unit-picker">
       <button
         ref={triggerRef}
         id={id}
         type="button"
         className="unit-picker-trigger"
+        aria-haspopup="dialog"
         aria-expanded={open}
         data-invalid={invalid || undefined}
-        aria-controls={listId}
-        aria-haspopup="listbox"
-        onClick={() => setOpen((current) => !current)}
+        onClick={() => {
+          // Safari fokussiert Buttons beim Tippen nicht; das Modal gibt den Fokus hierher zurück.
+          triggerRef.current?.focus({ preventScroll: true });
+          setOpen(true);
+        }}
       >
-        <span>{value || placeholder}</span>
+        {/* Einheiten sind deutsche Dokumentwerte: „Std.“ auch in RTL mit Punkt hinten. */}
+        <span dir={value ? "ltr" : undefined} lang={value ? "de" : undefined}>{value || placeholder}</span>
         <ChevronDown size={17} strokeWidth={STROKE} aria-hidden />
       </button>
 
-      {open && (
-        <div ref={popoverRef} className="unit-picker-popover">
+      <Modal
+        open={open}
+        onClose={close}
+        dir={isRtlLocale(locale) ? "rtl" : "ltr"}
+        size="sm"
+        labelledBy={titleId}
+        initialFocus={searchRef}
+        className="unit-picker-modal"
+      >
+        <div className="unit-picker-head">
+          <h2 id={titleId} className="unit-picker-title">{title}</h2>
+          <button type="button" className="unit-picker-close" onClick={close} aria-label={closeLabel}>
+            <X size={18} strokeWidth={STROKE} aria-hidden />
+          </button>
+        </div>
+        <div className="unit-picker-body">
           <div className="unit-picker-search">
             <Search size={17} strokeWidth={STROKE} aria-hidden />
             <input
@@ -145,14 +106,8 @@ export function UnitPicker({
               aria-label={searchPlaceholder}
               onChange={(event) => setQuery(event.target.value)}
             />
-            {query && (
-              <button type="button" onClick={() => setQuery("")} aria-label={searchPlaceholder}>
-                <X size={15} strokeWidth={STROKE} aria-hidden />
-              </button>
-            )}
           </div>
-
-          <div id={listId} className="unit-picker-list" role="listbox">
+          <div className="unit-picker-grid" role="listbox" aria-labelledby={titleId}>
             {filteredUnits.length === 0 ? (
               <div className="unit-picker-empty">{noResultsLabel}</div>
             ) : (
@@ -161,18 +116,19 @@ export function UnitPicker({
                   key={unit}
                   type="button"
                   className="unit-picker-option"
+                  dir="ltr"
+                  lang="de"
                   role="option"
                   aria-selected={unit === value}
                   onClick={() => select(unit)}
                 >
-                  <span>{unit}</span>
-                  {unit === value && <Check size={16} strokeWidth={2.4} aria-hidden />}
+                  {unit}
                 </button>
               ))
             )}
           </div>
         </div>
-      )}
+      </Modal>
     </div>
   );
 }

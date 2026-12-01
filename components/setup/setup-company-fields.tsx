@@ -130,6 +130,7 @@ export function SetupCompanyFields({
           <Field fieldName="postcode" label={t.plz} req error={errors.postcode}>
             <TextInput
               name="postcode"
+              inputMode="numeric"
               value={formData.postcode}
               onChange={(value) => onChange("postcode", value)}
               placeholder="60314"

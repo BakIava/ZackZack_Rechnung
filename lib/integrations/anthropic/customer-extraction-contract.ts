@@ -56,8 +56,29 @@ Regeln:
   "Ansprechpartner", "AP", "z. Hd.", "Kontakt", "Inhaber" oder "Herr/Frau ...").
   Eine solche Person neben einem Firmennamen ändert customer_type "business" nicht.
 - Namensreihenfolge: "Vorname Nachname"; nur bei Komma ("Sahin, Muammer") steht der
-  Nachname vorne. Anreden und Titel (Herr, Frau, Dr.) gehören nicht in den Namen.
-- "Frau Müller" ergibt lastname "Müller" und firstname null; ein fehlender
+  Nachname vorne. Anreden (Herr, Frau, Eheleute) gehören nur dann in den Namen,
+  wenn kein Vorname genannt ist: "Herr Mehmet Kaya" ergibt firstname "Mehmet".
+- "Frau Müller" ergibt firstname "Frau" und lastname "Müller"; ein fehlender
   Vorname darf niemals ergänzt werden.
+- Akademische Titel und Grade (Dr., Dr. med., Prof., Prof. Dr., Dipl.-Ing.) bleiben
+  erhalten und stehen vorne in firstname: "Dr. Hans Müller" ergibt firstname
+  "Dr. Hans" und lastname "Müller"; "Herr Dr. Schmidt" ergibt firstname "Herr Dr."
+  und lastname "Schmidt". Das gilt auch für den Ansprechpartner eines Firmenkunden.
+- Ein Zusatz, der den Anlass vor einem Personennamen nennt (z. B. "Nachlass"), bleibt
+  vorne in firstname erhalten und steht bei Firmenkunden an der Stelle des
+  Ansprechpartners: "Notariat Klein, Nachlass Gerda Roth" ergibt company_name
+  "Notariat Klein", firstname "Nachlass Gerda" und lastname "Roth".
+- Mehrere Personen können gemeinsam ein Privatkunde sein (Paar, Eheleute, Familie).
+  Dann ist customer_type "private", lastname der zuletzt genannte Nachname und
+  firstname alles davor, ohne Anrede:
+  "Lena und Helmut Schmidt" ergibt firstname "Lena und Helmut", lastname "Schmidt";
+  "Lena Meier und Helmut Schmidt" ergibt firstname "Lena Meier und Helmut",
+  lastname "Schmidt". Steht vor dem Nachnamen nur eine Sammelbezeichnung, bleibt
+  sie als firstname erhalten: "Familie Schneider" ergibt firstname "Familie",
+  "Herr und Frau Schmidt" ergibt firstname "Herr und Frau", jeweils mit dem
+  Nachnamen als lastname.
+- Gemeinschaften mit eigener Bezeichnung (GbR, Erbengemeinschaft, WEG, Kanzlei,
+  Praxis) sind "business"; company_name ist die vollständige Bezeichnung mit allen
+  Namen und Titeln, z. B. "Kanzlei Dr. Weber & Dr. Krause".
 `.trim();
 

@@ -106,9 +106,8 @@ export function AiIntakeModal({
   }
 
   return (
-    // Kein Schließen per Klick daneben – sonst gehen Eingaben versehentlich verloren.
     <Modal open dir={dir} onClose={onClose} busy={busy} labelledBy={titleId}
-      size="lg" className="ai-intake" closeOnBackdrop={false}>
+      size="lg" className="ai-intake">
       <div className="ai-intake-head">
         <h2 id={titleId} className="ai-intake-title">
           <Icon size={20} strokeWidth={1.9} className="ai-intake-title-icon" aria-hidden />

@@ -211,7 +211,7 @@ exact. Hanken Grotesk runs as wide as Arial at the same size, so the Excel point
     - Pos. → position.
     - Leistung-Material → name plus additional description (one line per grid row).
     - Preis € → unit price (decimal).
-    - Art → unit.
+    - Art → unit; "Pauschale" is printed as "Pausch" (stored value unchanged).
     - Menge-Arbeitsstunden → quantity "1,00".
     - Gesamt-Betrag € → net line total.
   - Nettobetrag / "Mwst 19%" per tax group / Gesamtbetrag.

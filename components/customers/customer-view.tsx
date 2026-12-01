@@ -101,12 +101,7 @@ export function CustomerView({ customer, onEdit, onMutated }: CustomerViewProps)
     <>
       {showDelConfirm && (
         <div className="cdm-confirm-overlay">
-          <button
-            type="button"
-            className="cdm-confirm-bd"
-            aria-label={t("deleteNo")}
-            onClick={() => setShowDelConfirm(false)}
-          />
+          <div className="cdm-confirm-bd" aria-hidden="true" />
           <div className="cdm-confirm-box" role="alertdialog" aria-modal="true">
             <div className="cdm-confirm-icon">
               <Trash2 size={24} strokeWidth={STROKE} aria-hidden />
