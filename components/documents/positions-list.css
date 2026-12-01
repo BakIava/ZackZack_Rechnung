@@ -20,6 +20,7 @@
   font-weight: 600;
   color: var(--ink);
   min-width: 0;
+  white-space: pre-line;
 }
 
 .hpos-additional-description {
