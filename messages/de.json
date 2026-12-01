@@ -467,6 +467,7 @@
     "nachweisUncertain_menge": "Menge",
     "nachweisUncertain_einheit": "Einheit",
     "nachweisUncertain_tage": "Arbeitstage",
+    "nachweisUncertain_preis": "Preis",
     "nachweisAddWork": "Leistung hinzufügen",
     "nachweisTooMany": "Höchstens {max} Positionen pro Übernahme. Entferne überzählige Zeilen.",
     "nachweisChooseUnit": "Auswählen",
