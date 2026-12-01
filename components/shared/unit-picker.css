@@ -32,57 +32,86 @@
 }
 
 .unit-picker-trigger:hover,
-.unit-picker[data-open="1"] .unit-picker-trigger {
+.unit-picker-trigger[aria-expanded="true"] {
   border-color: var(--primary);
-}
-
-.unit-picker[data-open="1"] .unit-picker-trigger {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
 .unit-picker-trigger svg {
   flex-shrink: 0;
   color: var(--muted);
-  transition: transform 0.14s;
 }
 
-.unit-picker[data-open="1"] .unit-picker-trigger > svg {
-  transform: rotate(180deg);
+/* ── Auswahl-Modal: wie „Einheit wählen“ an der Positionskarte ─────────── */
+
+/* Das Modal liegt im DOM im Formularfeld; dessen Label-Schrift nicht erben. */
+.unit-picker-modal {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
 }
 
-/* Fixed verhindert, dass der scrollbare Modalinhalt die Auswahl abschneidet. */
-.unit-picker-popover {
-  position: fixed;
-  z-index: 50;
-  inset-block-start: var(--unit-picker-block-start);
-  inset-block-end: var(--unit-picker-block-end);
-  inset-inline-start: var(--unit-picker-start);
-  inline-size: var(--unit-picker-width);
-  max-block-size: var(--unit-picker-max-height);
-  box-sizing: border-box;
+.unit-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px 12px;
+}
+
+.unit-picker-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.unit-picker-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.unit-picker-close:hover {
+  background: var(--line);
+}
+
+.unit-picker-body {
+  min-block-size: 0;
   display: flex;
   flex-direction: column;
-  padding: 8px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  box-shadow: 0 18px 42px rgba(12, 24, 32, 0.18);
+  padding: 0 20px 20px;
 }
 
 .unit-picker-search {
-  min-height: 40px;
+  min-height: 44px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-inline: 10px;
+  gap: 9px;
+  margin-block-end: 12px;
+  padding-inline: 12px;
   border: 1.5px solid var(--line);
-  border-radius: calc(var(--r-sm) - 2px);
-  background: var(--bg);
+  border-radius: var(--r-sm);
+  background: var(--surface);
   color: var(--muted);
 }
 
 .unit-picker-search:focus-within {
   border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
 .unit-picker-search input {
@@ -93,78 +122,57 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 14.5px;
+}
+
+/* Der Rahmen zeigt den Fokus schon; Fokusringe umgebender Formulare nicht doppeln. */
+.unit-picker-modal .unit-picker-search input:focus-visible {
+  outline: none;
 }
 
 .unit-picker-search input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.unit-picker-search button {
-  width: 26px;
-  height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
   cursor: pointer;
 }
 
-.unit-picker-search button:hover {
-  background: var(--surface-2);
-  color: var(--ink);
-}
-
-.unit-picker-list {
-  flex: 0 1 auto;
+.unit-picker-grid {
   min-block-size: 0;
-  max-height: 190px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
   overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin-top: 7px;
 }
 
 .unit-picker-option {
-  width: 100%;
-  min-height: 38px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
-  border: none;
-  border-radius: calc(var(--r-sm) - 3px);
-  background: transparent;
+  justify-content: center;
+  padding: 16px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
   color: var(--ink);
   font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 600;
-  text-align: start;
+  font-size: 16.5px;
+  font-weight: 650;
   cursor: pointer;
+  transition: 0.12s;
 }
 
-.unit-picker-option:hover,
+.unit-picker-option:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
 .unit-picker-option[aria-selected="true"] {
-  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
-  color: var(--primary);
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 
 .unit-picker-empty {
-  padding: 18px 10px;
+  grid-column: 1 / -1;
+  padding: 24px 12px;
   color: var(--muted);
   font-size: 13.5px;
   text-align: center;
-}
-
-@media (max-width: 640px) {
-  .unit-picker-list {
-    max-height: 160px;
-  }
 }
