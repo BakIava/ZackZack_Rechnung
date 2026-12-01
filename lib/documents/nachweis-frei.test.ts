@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { NachweisFreieExtraktion, NachweisFreieZeile } from "@/types/nachweis";
 import { freieGesamtStunden, freieNachweisBereitschaft, freieStartZeilen, freiesNachweisErgebnis } from "./nachweis-frei";
-import { freieKalendernotiz } from "./nachweis-frei-fixtures";
+import { freieAbrechnungLeistungen, freieKalendernotizLeistungen } from "./nachweis-frei-fixtures";
 
-function start() {
-  const original = freieKalendernotiz();
+function start(leistungen = freieKalendernotizLeistungen()) {
   const extraktion: NachweisFreieExtraktion = {
-    variante: "frei", ausrichtung: "aufrecht", nummer: "",
-    leistungen: original.leistungen, stundenLautBlatt: original.stunden_laut_blatt,
+    variante: "frei", ausrichtung: "aufrecht", nummer: "", leistungen, stundenLautBlatt: 6.5,
   };
   return freieStartZeilen(freiesNachweisErgebnis(extraktion));
 }
@@ -19,12 +17,26 @@ function vollstaendigeZeilen() {
 }
 
 describe("freie Nachweispositionen", () => {
-  it("startet ohne Preise, behält unbekannte Werte und rechnet nur Stunden", () => {
+  it("startet ohne Preise, wenn keine notiert sind, behält unbekannte Werte und rechnet nur Stunden", () => {
     const zeilen = start();
     expect(zeilen.every((zeile) => zeile.unitPrice === null)).toBe(true);
     expect(zeilen[3]).toMatchObject({ amount: null, unit: null });
     expect(freieGesamtStunden(zeilen)).toBe(6.5);
     expect(freieNachweisBereitschaft("", zeilen)).toMatchObject({ vollstaendig: false, lines: [] });
+  });
+
+  it("belegt gelesene Einzelpreise vor; übernehmbar erst, wenn jede Zeile vollständig ist", () => {
+    const zeilen = start(freieAbrechnungLeistungen());
+    expect(zeilen.map((zeile) => zeile.unitPrice)).toEqual([30_000, 5_000, 2_400]);
+    expect(freieNachweisBereitschaft("", zeilen)).toMatchObject({ vollstaendig: false, lines: [] });
+
+    const bereit = freieNachweisBereitschaft("", zeilen.map((zeile) => ({ ...zeile, unit: zeile.unit ?? "lfm" })));
+    expect(bereit.vollstaendig).toBe(true);
+    expect(bereit.lines.map(({ amount, unit, unitPrice }) => [amount, unit, unitPrice])).toEqual([
+      [1, "Pauschale", 30_000],
+      [25, "m²", 5_000],
+      [14, "lfm", 2_400],
+    ]);
   });
 
   it("erhält getrennte Leistungen, Material und Anfahrt bei gleichem Preis", () => {

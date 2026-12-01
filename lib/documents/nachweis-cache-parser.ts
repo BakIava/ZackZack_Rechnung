@@ -66,10 +66,12 @@ function istTabelle(v: unknown): v is NachweisErgebnis {
     istPruefung(v.pruefung) && liste(v.mitarbeiter, 50, istMitarbeiter) && liste(v.material, 30, istMaterial);
 }
 
+/** Ältere Einträge kennen `unitPrice` an der gelesenen Leistung noch nicht (→ null in `leseReview`). */
 function istLeistung(v: unknown): v is NachweisFreieLeistung & { key: string } {
   return istObjekt(v) && text(v.key, 100) &&
     NACHWEIS_FREIE_ARTEN.some((art) => art === v.art) &&
     text(v.descriptionDe, 200) && optionalZahl(v.amount) &&
+    (v.unitPrice === undefined || optionalZahl(v.unitPrice)) &&
     (v.unit === null || text(v.unit, 30)) && liste(v.tage, MAX_NACHWEIS_TAGE, istNachweisDatum) &&
     liste(v.unsicher, NACHWEIS_UNSICHERHEITEN.length, (flag): flag is NachweisFreieLeistung["unsicher"][number] =>
       NACHWEIS_UNSICHERHEITEN.some((eintrag) => eintrag === flag));
@@ -107,7 +109,8 @@ function leseReview(v: unknown): NachweisReviewDaten | null {
       tageEingabe: parseFreieTage(tageEingabe) === null ? "" : tageEingabe,
     }];
   });
-  return { variante: "frei", ergebnis: v.ergebnis, zeilen };
+  const leistungen = v.ergebnis.leistungen.map((leistung) => ({ ...leistung, unitPrice: leistung.unitPrice ?? null }));
+  return { variante: "frei", ergebnis: { ...v.ergebnis, leistungen }, zeilen };
 }
 
 export function leseCacheScan(value: unknown, version: 1 | 2): NachweisCacheEintrag | null {
