@@ -5,9 +5,19 @@ import { describe, expect, it } from "vitest";
 import { renderDocumentPdfBuffer } from "@/lib/pdf/render-document";
 import { buildDocumentRenderData } from "@/lib/pdf/render-data";
 import { FIXTURES, renderPages, text, collisions, offGrid, type PdfText } from "@/lib/pdf/test-support/erhan-excel";
-import { ERHAN_LOGO_CENTER_X, erhanFirstPageShift } from "./erhan-excel-layout";
+import { ERHAN_LOGO_CENTER_X, erhanFirstPageShift, erhanUnitText } from "./erhan-excel-layout";
 import { ERHAN_LOGO_DATA_URL } from "./erhan-excel-logo";
 import { ERHAN_BODY_SIZE, ERHAN_COLUMNS, ERHAN_GEOMETRY, FOOTER_SIZE } from "./erhan-excel.styles";
+
+describe("erhan-excel – Einheit", () => {
+  it("kürzt nur Pauschale zu Pausch, andere Einheiten bleiben unverändert", () => {
+    expect(erhanUnitText("Pauschale")).toBe("Pausch");
+    expect(erhanUnitText(" pauschale ")).toBe("Pausch");
+    expect(erhanUnitText("Pauschal")).toBe("Pauschal");
+    expect(erhanUnitText("Std.")).toBe("Std.");
+    expect(erhanUnitText("m²")).toBe("m²");
+  });
+});
 
 describe("erhan-excel – Seitenaufbau", () => {
   it("richtet die Überschrift Preis € rechtsbündig an den Preisen aus", async () => {
@@ -229,7 +239,8 @@ describe("erhan-excel – Seitenaufbau", () => {
     expect(last).toContain("Mwst 19%");
     expect(last).toContain("Mwst 7%");
     expect(all).toContain("7 %");
-    expect(all.match(/Pauschale/g)).toHaveLength(26);
+    expect(all.match(/\bPausch\b/g)).toHaveLength(26);
+    expect(all).not.toContain("Pauschale");
     expect(text(pages[1])).toContain("Rechnungs-Nr. R-2026-005");
     expect(text(pages[1])).not.toContain("Tel.:");
   }, 60_000);

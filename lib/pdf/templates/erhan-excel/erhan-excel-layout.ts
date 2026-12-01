@@ -9,6 +9,7 @@ import type { DocumentRenderData, RenderItem } from "@/lib/pdf/render-data";
 import type { PdfPageMetrics } from "@/lib/pdf/document-pages";
 import { measureText, wrapTextToWidth, type FontWeightName } from "@/lib/pdf/text-metrics";
 import { joinText } from "@/lib/pdf/join-text";
+import { ERHAN_LABELS } from "./erhan-excel-labels";
 import { ERHAN_LOGO_SIZE } from "./erhan-excel-logo";
 import { ERHAN_BODY_SIZE, ERHAN_COLUMNS, ERHAN_GEOMETRY, ERHAN_ROW } from "./erhan-excel.styles";
 
@@ -63,14 +64,20 @@ export function showsLineRates(data: DocumentRenderData): boolean {
   return data.tax.showTaxDetails && data.totals.taxGroups.length > 1;
 }
 
+/** Einheit in der Spalte Art: „Pauschale“ wird wie in der ERHAN-Referenz zu „Pausch“ abgekürzt. */
+export function erhanUnitText(unit: string): string {
+  return unit.trim().toLowerCase() === "pauschale" ? ERHAN_LABELS.pauschale : unit;
+}
+
 /** Positionen mit exakt vorab umbrochener Bezeichnung, Beschreibung und Einheit. */
 export function buildErhanRows(data: DocumentRenderData): ErhanRow[] {
   const lineRates = showsLineRates(data);
   const wrap = (text: string, width: number) => wrapTextToWidth(text, width, ERHAN_BODY_SIZE);
   return data.items.map((item) => {
     const nameLines = wrap(item.descriptionDe, ERHAN_TEXT_WIDTH.leistung);
+    const unit = erhanUnitText(item.unit);
     const artLines = wrap(
-      lineRates ? `${item.unit}\n${item.taxRateText}` : item.unit,
+      lineRates ? `${unit}\n${item.taxRateText}` : unit,
       ERHAN_TEXT_WIDTH.art,
     );
     return {
