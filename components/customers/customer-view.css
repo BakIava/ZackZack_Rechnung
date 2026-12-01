@@ -147,9 +147,6 @@
 .cdm-confirm-bd {
   position: absolute;
   inset: 0;
-  border: none;
-  padding: 0;
-  cursor: pointer;
   background: rgba(12, 24, 32, 0.45);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
