@@ -5,7 +5,10 @@ import type { DocumentRenderData } from "@/lib/pdf/render-data";
 import { joinText } from "@/lib/pdf/join-text";
 import { ERHAN_LABELS as L } from "./erhan-excel-labels";
 import { ERHAN_LOGO_DATA_URL } from "./erhan-excel-logo";
-import { erhanContactBlock, erhanDateLine, erhanFirstPageShift, erhanServiceLocationLines, fitMeasured } from "./erhan-excel-layout";
+import {
+  erhanContactBlock, erhanDateLine, erhanFirstPageShift, erhanNotesLines, erhanServiceLocationLines, erhanSummaryShift,
+  fitMeasured,
+} from "./erhan-excel-layout";
 import { ERHAN_BODY_SIZE, ERHAN_GEOMETRY as G, ERHAN_ROW, ERHAN_COLUMNS, erhanStyles as s, erhanTop, FOOTER_COLUMN, FOOTER_SIZE } from "./erhan-excel.styles";
 
 interface DataProps {
@@ -101,14 +104,11 @@ export function ErhanContinuationHead({ data }: DataProps) {
   );
 }
 
-/** Schlussseite unter den Summen: §19-Hinweis und Zahlungsziel. */
+/** Schlussseite unter den Summen: §19-Hinweis, Zahlungsziel und bei Angeboten der Schlusstext. */
 export function ErhanNotes({ data }: DataProps) {
-  const lines = [
-    data.tax.showKleinunternehmerHinweis ? data.tax.kleinunternehmerHinweis : null,
-    data.payment.termsText,
-  ].filter((line): line is string => Boolean(line));
+  const lines = erhanNotesLines(data);
   if (lines.length === 0) return null;
-  return <Text style={s.notes}>{lines.join("\n")}</Text>;
+  return <Text style={[s.notes, { top: G.notesTop - erhanSummaryShift(data) }]}>{lines.join("\n")}</Text>;
 }
 
 interface FooterProps extends DataProps {

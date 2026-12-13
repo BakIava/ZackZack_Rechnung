@@ -30,3 +30,15 @@ export const ERHAN_LABELS = {
   seite: "Seite",
   von: "von",
 } as const;
+
+/**
+ * Fester Schlusstext jedes ERHAN-Angebots (nur Angebote, nie Rechnungen) —
+ * Wortlaut und Zeilenumbrüche nach dem ERHAN-Angebot; "" ist eine Leerzeile.
+ */
+export const ERHAN_QUOTE_CLOSING = [
+  "Dieses Angebot ist inkl. Material (ohne Fliesen).",
+  "Wir hoffen, dass Ihnen unser Angebot zusagt, und",
+  "erwarten gerne Ihren Auftrag.",
+  "",
+  "Mit freundlichen Grüßen",
+] as const;
