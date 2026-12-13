@@ -134,6 +134,16 @@ export const FIXTURES: Record<string, DocumentPreview> = {
     ...kleinunternehmer, docType: "quote", documentNumber: "A-2026-013", validUntil: "2026-05-06",
     servicePeriodStart: null, servicePeriodEnd: null,
   }),
+  // §13b: regulär besteuert, alle Positionen 0 % — Bauleistung an einen Baubetrieb.
+  "reverse-charge": preview([line(1, "Helfertätigkeiten Sanitärinstallation", 8, "Std.", 5_500, 0)], {
+    customer: { ...customer, customer_type: "business", company_name: "Schneider Haustechnik GmbH" },
+  }),
+  // §13b-Angebot: §13b-Hinweis plus Schlusstext rücken die Summen zwei Rasterzeilen hoch.
+  "quote-reverse-charge": preview([line(1, "Helfertätigkeiten Sanitärinstallation", 8, "Std.", 5_500, 0)], {
+    docType: "quote", documentNumber: "A-2026-014", validUntil: "2026-05-06",
+    servicePeriodStart: null, servicePeriodEnd: null,
+    customer: { ...customer, customer_type: "business", company_name: "Schneider Haustechnik GmbH" },
+  }),
   // Kontaktwerte nach Vorgabe des Betriebs: nur Mobil, E-Mail und Web.
   "mobile-email-web": preview([line(1, "Bodenfliesen verlegen", 32, "m²", 4_800, 19)], {
     company: {

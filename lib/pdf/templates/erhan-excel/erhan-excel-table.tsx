@@ -8,7 +8,7 @@ import { Text, View } from "@react-pdf/renderer";
 import type { DocumentRenderData } from "@/lib/pdf/render-data";
 import { formatPageSubtotal, type PdfPageRow } from "@/lib/pdf/document-pages";
 import { ERHAN_LABELS as L } from "./erhan-excel-labels";
-import { fitMeasured, type ErhanRow } from "./erhan-excel-layout";
+import { erhanShowsTaxRows, fitMeasured, type ErhanRow } from "./erhan-excel-layout";
 import { ERHAN_BODY_SIZE, ERHAN_COLUMNS, ERHAN_GEOMETRY as G, ERHAN_ROW, erhanStyles as s } from "./erhan-excel.styles";
 
 export function ErhanTableHead() {
@@ -81,10 +81,10 @@ function TotalsRow({ label, value }: TotalsRowProps) {
 
 /** Netto / Mwst je Satz, kräftige Linie, Leerzeile, Gesamtbetrag — unten rechts verankert. */
 export function ErhanTotals({ data, top }: { data: DocumentRenderData; top: number }) {
-  const { totals, tax } = data;
+  const { totals } = data;
   return (
     <View style={[s.totals, { top }]}>
-      {tax.showTaxDetails && (
+      {erhanShowsTaxRows(data) && (
         <>
           <TotalsRow label={L.nettobetrag} value={totals.netAmountText} />
           {totals.taxGroups.map((group) => (

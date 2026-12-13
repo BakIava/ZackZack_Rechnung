@@ -149,10 +149,11 @@ describe("erhan-excel – Seitenaufbau", () => {
       "Leistungszeitraum 01.04.2026 – 30.04.2026",
       "Mauer, Trockenbau und Fliesenarbeiten", "im Bad inkl. Material", "pausch", "1,00", "2.000,00",
       "Nettobetrag", "Mwst 19%", "380,00", "Gesamtbetrag", "2.380,00",
-      "Zahlbar innerhalb von 14 Tagen",
     ]) {
       expect(page).toContain(expected);
     }
+    // Zahlungsziel druckt ERHAN auf eigenen Wunsch nicht (keine Pflichtangabe).
+    expect(page).not.toContain("Zahlbar");
     expect(page).not.toContain("E-Mail:");
     expect(page).not.toContain("§ 19");
   }, 60_000);

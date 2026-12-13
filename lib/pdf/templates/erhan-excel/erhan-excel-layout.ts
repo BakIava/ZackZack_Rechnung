@@ -9,7 +9,7 @@ import type { DocumentRenderData, RenderItem } from "@/lib/pdf/render-data";
 import type { PdfPageMetrics } from "@/lib/pdf/document-pages";
 import { measureText, wrapTextToWidth, type FontWeightName } from "@/lib/pdf/text-metrics";
 import { joinText } from "@/lib/pdf/join-text";
-import { ERHAN_LABELS, ERHAN_QUOTE_CLOSING } from "./erhan-excel-labels";
+import { ERHAN_LABELS, ERHAN_QUOTE_CLOSING, ERHAN_REVERSE_CHARGE } from "./erhan-excel-labels";
 import { ERHAN_LOGO_SIZE } from "./erhan-excel-logo";
 import { ERHAN_BODY_SIZE, ERHAN_COLUMNS, ERHAN_GEOMETRY, ERHAN_ROW } from "./erhan-excel.styles";
 
@@ -92,17 +92,36 @@ export function buildErhanRows(data: DocumentRenderData): ErhanRow[] {
   });
 }
 
+/**
+ * §13b (Produktentscheidung für ERHAN): Ein regulär besteuerter Beleg, dessen
+ * Positionen alle 0 % tragen, ist bei ERHAN immer eine Bauleistung an einen
+ * Bauleistenden — der Kunde schuldet die Steuer.
+ */
+export function erhanIsReverseCharge(data: DocumentRenderData): boolean {
+  return !data.tax.isKleinunternehmer
+    && data.items.length > 0
+    && data.items.every((item) => item.taxRate === 0);
+}
+
+/** Netto- und Mwst-Zeilen nur bei Steuerausweis; bei §13b wie bei §19 nur der Gesamtbetrag. */
+export function erhanShowsTaxRows(data: DocumentRenderData): boolean {
+  return data.tax.showTaxDetails && !erhanIsReverseCharge(data);
+}
+
 /** Rasterzeilen des Summenblocks: Netto + MwSt. je Satz (nur bei Steuerausweis), Leerzeile, Gesamt. */
 export function erhanTotalsRowCount(data: DocumentRenderData): number {
-  const taxRows = data.tax.showTaxDetails ? 1 + data.totals.taxGroups.length : 0;
+  const taxRows = erhanShowsTaxRows(data) ? 1 + data.totals.taxGroups.length : 0;
   return taxRows + 2;
 }
 
-/** Hinweise unter den Summen: §19-Hinweis, Zahlungsziel und bei Angeboten der feste Schlusstext. */
+/**
+ * Hinweise unter den Summen: §19- bzw. §13b-Hinweis, bei Angeboten der feste
+ * Schlusstext. Kein Zahlungsziel — auf Wunsch von ERHAN (keine Pflichtangabe).
+ */
 export function erhanNotesLines(data: DocumentRenderData): string[] {
   const legal = [
     data.tax.showKleinunternehmerHinweis ? data.tax.kleinunternehmerHinweis : null,
-    data.payment.termsText,
+    ...(erhanIsReverseCharge(data) ? ERHAN_REVERSE_CHARGE : []),
   ].filter((line): line is string => Boolean(line));
   return data.document.isInvoice ? legal : [...legal, ...ERHAN_QUOTE_CLOSING];
 }

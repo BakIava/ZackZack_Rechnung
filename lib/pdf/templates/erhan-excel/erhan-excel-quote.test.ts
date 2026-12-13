@@ -27,7 +27,7 @@ describe("erhan-excel – Schlusstext nur bei Angeboten", () => {
     const invoice = buildDocumentRenderData(FIXTURES["single-vat"], null);
     expect(erhanNotesLines(quote)).toEqual([...ERHAN_QUOTE_CLOSING]);
     expect(erhanNotesLines(quoteK19)).toEqual([K19_HINWEIS, ...ERHAN_QUOTE_CLOSING]);
-    expect(erhanNotesLines(invoice)).toEqual([invoice.payment.termsText]);
+    expect(erhanNotesLines(invoice)).toEqual([]);
     expect(erhanSummaryShift(quote)).toBe(0);
     expect(erhanSummaryShift(quoteK19)).toBe(ERHAN_ROW);
     expect(erhanSummaryShift(invoice)).toBe(0);

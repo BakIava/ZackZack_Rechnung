@@ -1,7 +1,8 @@
 /**
  * Feste Beschriftungen der Vorlage `erhan-excel` — IMMER Deutsch. Wortlaut folgt
  * der ERHAN-Excel-Referenz; Pflichtinhalte (Belegnummer, Leistungsangabe,
- * §19-Hinweis, Zahlungsziel) kommen aus den Renderdaten.
+ * §19-Hinweis) kommen aus den Renderdaten. Das Zahlungsziel druckt ERHAN auf
+ * eigenen Wunsch nicht.
  */
 export const ERHAN_LABELS = {
   telefon: "Tel.:",
@@ -30,6 +31,12 @@ export const ERHAN_LABELS = {
   seite: "Seite",
   von: "von",
 } as const;
+
+/** §13b-Hinweis nach ERHANs eigener Rechnungsvorlage (Rechtschreibung korrigiert). */
+export const ERHAN_REVERSE_CHARGE = [
+  "Kein Ausweis der USt nach § 13b UStG.",
+  "Steuerschuldnerschaft des Leistungsempfängers",
+] as const;
 
 /**
  * Fester Schlusstext jedes ERHAN-Angebots (nur Angebote, nie Rechnungen) —

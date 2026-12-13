@@ -104,7 +104,7 @@ export function ErhanContinuationHead({ data }: DataProps) {
   );
 }
 
-/** Schlussseite unter den Summen: §19-Hinweis, Zahlungsziel und bei Angeboten der Schlusstext. */
+/** Schlussseite unter den Summen: §19- bzw. §13b-Hinweis und bei Angeboten der Schlusstext. */
 export function ErhanNotes({ data }: DataProps) {
   const lines = erhanNotesLines(data);
   if (lines.length === 0) return null;

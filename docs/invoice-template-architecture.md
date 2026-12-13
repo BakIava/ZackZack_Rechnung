@@ -223,8 +223,13 @@ exact. Hanken Grotesk runs as wide as Arial at the same size, so the Excel point
   - With several tax rates, the line rate is printed under the unit in Art (§ 14 Abs. 4 Nr. 8
     UStG).
   - §19 shows only Gesamtbetrag plus the §19 note.
-  - Payment terms and the §19 note are not visible in the reference crop, so they are added
-    as plain text below the grid.
+  - §13b (product decision for ERHAN): a regularly taxed document whose items are all 0 % is
+    always a construction service to a construction business. It shows only Gesamtbetrag (as
+    with §19) plus `ERHAN_REVERSE_CHARGE` ("Kein Ausweis der USt nach § 13b UStG." /
+    "Steuerschuldnerschaft des Leistungsempfängers"). Other templates do not do this.
+  - The §19 note is not visible in the reference crop, so it is added as plain text below
+    the grid. Payment terms ("Zahlbar innerhalb von …") are not printed at ERHAN's request
+    (not a mandatory invoice field); the IBAN stays in the footer.
   - Quotes (never invoices) always end with ERHAN's fixed closing text below these notes
     (`ERHAN_QUOTE_CLOSING`: material note, "Wir hoffen …", blank line, "Mit freundlichen
     Grüßen"). Five note lines fit below the totals; if there are more (e.g. a §19 quote), totals
