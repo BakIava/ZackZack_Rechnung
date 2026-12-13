@@ -129,6 +129,11 @@ export const FIXTURES: Record<string, DocumentPreview> = {
     docType: "quote", documentNumber: "A-2026-012", validUntil: "2026-05-06",
     servicePeriodStart: null, servicePeriodEnd: null,
   }),
+  // §19-Angebot: §19-Hinweis plus Schlusstext braucht eine Hinweiszeile mehr, als unter die Summen passt.
+  "quote-k19": preview([line(1, "Terrassenplatten verlegen", 24.5, "m²", 5_900, 0)], {
+    ...kleinunternehmer, docType: "quote", documentNumber: "A-2026-013", validUntil: "2026-05-06",
+    servicePeriodStart: null, servicePeriodEnd: null,
+  }),
   // Kontaktwerte nach Vorgabe des Betriebs: nur Mobil, E-Mail und Web.
   "mobile-email-web": preview([line(1, "Bodenfliesen verlegen", 32, "m²", 4_800, 19)], {
     company: {

@@ -9,7 +9,7 @@ import type { DocumentRenderData, RenderItem } from "@/lib/pdf/render-data";
 import type { PdfPageMetrics } from "@/lib/pdf/document-pages";
 import { measureText, wrapTextToWidth, type FontWeightName } from "@/lib/pdf/text-metrics";
 import { joinText } from "@/lib/pdf/join-text";
-import { ERHAN_LABELS } from "./erhan-excel-labels";
+import { ERHAN_LABELS, ERHAN_QUOTE_CLOSING } from "./erhan-excel-labels";
 import { ERHAN_LOGO_SIZE } from "./erhan-excel-logo";
 import { ERHAN_BODY_SIZE, ERHAN_COLUMNS, ERHAN_GEOMETRY, ERHAN_ROW } from "./erhan-excel.styles";
 
@@ -98,8 +98,25 @@ export function erhanTotalsRowCount(data: DocumentRenderData): number {
   return taxRows + 2;
 }
 
+/** Hinweise unter den Summen: §19-Hinweis, Zahlungsziel und bei Angeboten der feste Schlusstext. */
+export function erhanNotesLines(data: DocumentRenderData): string[] {
+  const legal = [
+    data.tax.showKleinunternehmerHinweis ? data.tax.kleinunternehmerHinweis : null,
+    data.payment.termsText,
+  ].filter((line): line is string => Boolean(line));
+  return data.document.isInvoice ? legal : [...legal, ...ERHAN_QUOTE_CLOSING];
+}
+
+/** Hinweiszeilen, deren Grundlinie zwischen `notesTop` und der Rasterunterkante liegt. */
+const NOTES_CAPACITY = Math.floor((G.gridBottom - G.notesTop - ERHAN_BODY_SIZE) / ERHAN_ROW) + 1;
+
+/** Reichen die Zeilen unter den Summen nicht, rücken Summen und Hinweise um ganze Rasterzeilen hoch. */
+export function erhanSummaryShift(data: DocumentRenderData): number {
+  return Math.max(0, erhanNotesLines(data).length - NOTES_CAPACITY) * ERHAN_ROW;
+}
+
 export function erhanTotalsTop(data: DocumentRenderData): number {
-  return G.totalsBottom - erhanTotalsRowCount(data) * ERHAN_ROW;
+  return G.totalsBottom - erhanSummaryShift(data) - erhanTotalsRowCount(data) * ERHAN_ROW;
 }
 
 export function erhanPageMetrics(data: DocumentRenderData): PdfPageMetrics {

@@ -225,6 +225,10 @@ exact. Hanken Grotesk runs as wide as Arial at the same size, so the Excel point
   - §19 shows only Gesamtbetrag plus the §19 note.
   - Payment terms and the §19 note are not visible in the reference crop, so they are added
     as plain text below the grid.
+  - Quotes (never invoices) always end with ERHAN's fixed closing text below these notes
+    (`ERHAN_QUOTE_CLOSING`: material note, "Wir hoffen …", blank line, "Mit freundlichen
+    Grüßen"). Five note lines fit below the totals; if there are more (e.g. a §19 quote), totals
+    and notes move up by whole grid rows.
   - Footer as in the ERHAN reference, three 8 pt columns of three lines each: company name /
     street / city (left) | bank name / IBAN / BIC (centered) | "St.Nr.:" (or USt-IdNr.) /
     "Geschäftsinhaber" / director (right). Overlong lines shrink to fit, never wrap.
